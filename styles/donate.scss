@@ -30,7 +30,7 @@
         align-items: center;
         gap: 20px;
         min-height: 380px;
-        padding: 28px 0 28px 40px;
+        padding: 28px 28px 28px 40px;
         overflow: hidden;
         border-radius: 20px;
         border: 1px solid rgba(242, 193, 78, 0.25);
@@ -77,8 +77,14 @@
             position: relative;
             flex: 1 1 54%;
             align-self: stretch;
-            margin: -28px 0 -28px 0;
+            margin: 0;
             min-width: 0;
+            background: #0a0e13;
+            border: 1px solid rgba(242, 193, 78, 0.55);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5),
+                0 0 26px rgba(242, 193, 78, 0.14);
 
             img {
                 object-fit: contain;
@@ -589,7 +595,7 @@
                 order: -1;
                 flex: none;
                 height: 210px;
-                margin: 0;
+                margin: 14px 14px 0;
             }
 
             .heroCopy {
