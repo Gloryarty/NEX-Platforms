@@ -40,6 +40,7 @@ export default function Footer() {
       accessibility: "Accessibility",
       innovation: "Innovation",
       studio: "Studio",
+      donate: "Donate",
       playtesting: "Playtesting",
       support: "Support",
       status: "Status",
@@ -77,6 +78,7 @@ export default function Footer() {
       accessibility: "Доступность",
       innovation: "Инновации",
       studio: "Студия",
+      donate: "Донат",
       playtesting: "Плейтест",
       support: "Поддержка",
       status: "Статус",
@@ -173,6 +175,7 @@ export default function Footer() {
         <section className="footerSection">
           <div className="header">{t.studio}</div>
           <div className="referenceHolder">
+            <div onClick={() => router.push("/donate")}>{t.donate}</div>
             <div onClick={() => router.push("/innovation")}>{t.innovation}</div>
             <div onClick={() => router.push("/playtesting")}>{t.playtesting}</div>
             <div onClick={() => router.push("/help")}>{t.support}</div>

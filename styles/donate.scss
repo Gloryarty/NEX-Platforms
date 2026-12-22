@@ -1,0 +1,352 @@
+.donatePage {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--background);
+    padding-top: 90px;
+
+    .donateWrapper {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 56px;
+        padding-bottom: 40px;
+    }
+
+    .sectionLabel {
+        display: inline-block;
+        font-family: var(--display-font);
+        font-size: 0.8rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 12px;
+    }
+
+    .donateHero {
+        text-align: center;
+        padding: 40px 0 0;
+
+        h1 {
+            margin: 0 0 16px;
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            color: var(--text);
+        }
+
+        p {
+            max-width: 640px;
+            margin: 0 auto;
+            color: var(--sub-text);
+            line-height: 1.6;
+        }
+    }
+
+    h2 {
+        margin: 0 0 24px;
+        font-size: 1.4rem;
+        color: var(--text);
+        text-align: center;
+    }
+
+    .bundleGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 18px;
+    }
+
+    .bundleCard {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 28px 18px 22px;
+        background: linear-gradient(180deg, #1a1408 0%, #121a24 70%);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform 0.18s ease, border-color 0.18s ease,
+            box-shadow 0.18s ease;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                ellipse at top,
+                rgba(242, 193, 78, 0.18),
+                transparent 65%
+            );
+            pointer-events: none;
+        }
+
+        &:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        &.selected {
+            border-color: var(--accent-strong);
+            box-shadow: 0 0 0 1px var(--accent-strong),
+                0 12px 32px rgba(242, 193, 78, 0.16);
+        }
+
+        .bundleBadge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--accent-strong);
+            color: #17110a;
+            font-family: var(--display-font);
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .bundleGold {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+
+            .goldAmount {
+                font-family: var(--display-font);
+                font-size: 2.4rem;
+                font-weight: 900;
+                color: var(--accent-strong);
+            }
+
+            .goldLabel {
+                font-family: var(--display-font);
+                font-size: 0.85rem;
+                letter-spacing: 0.3em;
+                color: var(--accent);
+                margin-top: 6px;
+            }
+        }
+
+        .bundlePrice {
+            font-family: var(--display-font);
+            font-size: 1.15rem;
+            color: var(--text);
+
+            span {
+                font-size: 0.8rem;
+                color: var(--sub-text);
+            }
+        }
+
+        .buyBtn {
+            width: 100%;
+            padding: 12px 0;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(180deg, #2fbf4f, #1f9c3c);
+            color: #ffffff;
+            font-family: var(--display-font);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: filter 0.15s ease, transform 0.15s ease;
+
+            &:hover {
+                filter: brightness(1.12);
+                transform: translateY(-1px);
+            }
+        }
+    }
+
+    .stepsGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+    }
+
+    .stepCard {
+        padding: 24px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+
+        .stepNum {
+            font-family: var(--display-font);
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+        }
+
+        h3 {
+            margin: 10px 0 8px;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        p {
+            margin: 0;
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: var(--sub-text);
+        }
+    }
+
+    .checkoutCard {
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 32px 28px;
+        background: var(--panel-strong);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        h2 {
+            margin: 0 0 4px;
+            text-align: left;
+        }
+
+        .checkoutBundle {
+            font-family: var(--display-font);
+            font-size: 1.1rem;
+            color: var(--accent-strong);
+            padding-bottom: 6px;
+        }
+
+        .checkoutLabel {
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--sub-text);
+        }
+
+        .checkoutInput {
+            padding: 13px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--soft-border);
+            background: var(--background2);
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+
+            &:focus {
+                border-color: var(--accent);
+            }
+        }
+
+        .payBtn {
+            margin-top: 6px;
+            padding: 15px 0;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(180deg, #2fbf4f, #1f9c3c);
+            color: #fff;
+            font-family: var(--display-font);
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: filter 0.15s ease;
+
+            &:hover {
+                filter: brightness(1.12);
+            }
+        }
+
+        .checkoutSent {
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: rgba(47, 191, 79, 0.12);
+            border: 1px solid rgba(47, 191, 79, 0.4);
+            color: #7fe293;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .checkoutSecure {
+            margin: 6px 0 0;
+            font-size: 0.84rem;
+            line-height: 1.5;
+            color: var(--sub-text);
+
+            i {
+                color: var(--accent);
+                margin-right: 6px;
+            }
+        }
+    }
+
+    .payInfoGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+    }
+
+    .payInfoCard {
+        padding: 26px 24px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+
+        i {
+            font-size: 1.6rem;
+            color: var(--accent);
+        }
+
+        h3 {
+            margin: 12px 0 8px;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--sub-text);
+        }
+
+        .supportBtn {
+            margin-top: 14px;
+            padding: 10px 22px;
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-family: var(--display-font);
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.15s ease;
+
+            &:hover {
+                background: var(--legion-bg-hover);
+            }
+        }
+    }
+
+    @media (max-width: 640px) {
+        padding-top: 76px;
+
+        .donateWrapper {
+            gap: 40px;
+        }
+
+        .bundleGrid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .bundleCard {
+            padding: 22px 12px 16px;
+
+            .bundleGold .goldAmount {
+                font-size: 1.8rem;
+            }
+        }
+    }
+}
