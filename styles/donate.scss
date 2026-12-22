@@ -87,8 +87,8 @@
                 0 0 26px rgba(242, 193, 78, 0.14);
 
             img {
-                object-fit: contain;
-                object-position: center;
+                object-fit: cover;
+                object-position: center 42%;
             }
         }
     }
