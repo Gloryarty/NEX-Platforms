@@ -27,11 +27,11 @@
     .donateHero {
         position: relative;
         display: flex;
-        align-items: center;
+        align-items: flex-end;
         justify-content: center;
         text-align: center;
-        min-height: 430px;
-        padding: 72px 24px 56px;
+        min-height: 500px;
+        padding: 40px 24px 46px;
         overflow: hidden;
         border-radius: 20px;
         border: 1px solid rgba(242, 193, 78, 0.25);
@@ -43,7 +43,7 @@
 
             img {
                 object-fit: cover;
-                object-position: 62% center;
+                object-position: center 12%;
             }
         }
 
@@ -52,24 +52,24 @@
             inset: 0;
             background: linear-gradient(
                     180deg,
-                    rgba(9, 12, 17, 0.55) 0%,
-                    rgba(9, 12, 17, 0.12) 32%,
-                    rgba(9, 12, 17, 0.12) 58%,
-                    rgba(9, 12, 17, 0.72) 100%
+                    rgba(9, 12, 17, 0.42) 0%,
+                    rgba(9, 12, 17, 0.04) 26%,
+                    rgba(9, 12, 17, 0.45) 58%,
+                    rgba(9, 12, 17, 0.9) 82%,
+                    rgba(9, 12, 17, 0.97) 100%
                 ),
                 linear-gradient(
                     90deg,
-                    rgba(9, 12, 17, 0.82) 0%,
-                    rgba(9, 12, 17, 0.45) 40%,
-                    rgba(9, 12, 17, 0.18) 72%,
-                    rgba(9, 12, 17, 0.05) 100%
+                    rgba(9, 12, 17, 0.4) 0%,
+                    rgba(9, 12, 17, 0.1) 45%,
+                    rgba(9, 12, 17, 0) 100%
                 );
         }
 
         .heroCopy {
             position: relative;
             z-index: 1;
-            max-width: 640px;
+            max-width: 680px;
 
             .sectionLabel {
                 text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
@@ -81,8 +81,8 @@
         }
 
         h1 {
-            margin: 0 0 16px;
-            font-size: clamp(2.6rem, 7vw, 4.6rem);
+            margin: 0 0 14px;
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
             background: linear-gradient(180deg, #fff4d0 0%, #f2c14e 55%, #c98f1f 100%);
             -webkit-background-clip: text;
             background-clip: text;
@@ -592,7 +592,12 @@
         }
 
         .donateHero {
-            padding: 40px 0 12px;
+            min-height: 420px;
+            padding: 28px 14px 32px;
+
+            .heroBg img {
+                object-position: center 8%;
+            }
         }
 
         .bundleGrid {
