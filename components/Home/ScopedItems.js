@@ -1,7 +1,7 @@
 import React from "react";
 import data from "../../res/searchData.json";
 
-const scopedItemsData = data.filter((item) => item.name === "RushRetake");
+const scopedItemsData = data.filter((item) => item.name === "StrikeBlox");
 
 const handleClick = (url) => {
   const elem = document.createElement("a");

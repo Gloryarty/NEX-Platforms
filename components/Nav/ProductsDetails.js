@@ -1,7 +1,7 @@
 import React from "react";
 
-const rushRetake = {
-  name: "RushRetake",
+const strikeBlox = {
+  name: "StrikeBlox",
   link: "#",
   squareImage: "/res/g1.png",
   navDesc: "Fast-paced tactical shooter",
@@ -10,7 +10,7 @@ const rushRetake = {
 const mainData = [
   {
     title: "Our Game",
-    items: [rushRetake],
+    items: [strikeBlox],
   },
 ];
 

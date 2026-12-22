@@ -1,271 +1,259 @@
 import Head from "next/head";
-import Image from "next/image";
+import { useState } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer/Footer";
-import bg from "../res/BG.png";
-import logo from "../res/Logo.png";
-import gameLogo from "../res/Game_Logo.png";
-import deathmatchModeCover from "../res/Deathmatch_Mode_Cover.png";
-import rrArsenal from "../res/RR_Arsenal.png";
-import baseConfig from "../res/baseConfig.json";
-import news from "../res/news.json";
 import { useLanguage } from "../components/LanguageContext";
 
-export default function Home() {
-  const launchNews = news[0];
+const GAME_URL = "https://t.me/StrikeBlox";
+
+const bundles = [
+  { id: "g5200", gold: 5200, price: "2 490", badge: "BEST VALUE" },
+  { id: "g3100", gold: 3100, price: "1 990", badge: "POPULAR" },
+  { id: "g1200", gold: 1200, price: "900", badge: null },
+  { id: "g560", gold: 560, price: "450", badge: null },
+  { id: "g150", gold: 150, price: "125", badge: null },
+  { id: "g75", gold: 75, price: "80", badge: null },
+];
+
+export default function Donate() {
   const { language } = useLanguage();
-  const openTelegram = () => {
-    window.location.href = "https://t.me/RushRetake";
-  };
+  const [selected, setSelected] = useState(bundles[1].id);
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+
   const copy = {
     en: {
-      metaDescription: "RushRetake is a fast-paced tactical shooter by NEX Platforms.",
-      eyebrow: "Counter-Terrorist Retake Experience",
-      heroBadge: "LIVE NOW ON NEX PLATFORMS",
-      heroTitle: "RushRetake",
-      heroSubtitle:
-        "A one-page game launch experience built around one idea: tight angles, fast resets, hard reads, and the kind of round flow that makes you queue again immediately.",
-      playNow: "Play Now",
-      exploreGameplay: "Explore Gameplay",
-      panelTop: "Active Operation",
-      panelTitle: "RushRetake",
-      panelText:
-        "Fast-paced tactical shooter by NEX Platforms. Browser-ready, round-first, and built for pressure.",
-      panelList: [
-        "5v5 retake format",
-        "Immediate requeue rhythm",
-        "Readable silhouettes and high contrast",
-      ],
-      playersReached: "Players Reached",
-      tacticalRetake: "Tactical Retake Format",
-      browserAccess: "Instant Browser Access",
-      liveRelease: "Live Competitive Release",
-      gameplay: "Gameplay",
-      gameplayTitle: "Built around the retake, not the waiting room.",
-      gameplayText:
-        "RushRetake strips the loop down to what matters most: gunfights, timing, site control, utility, and momentum.",
-      gameplayCards: [
+      metaDescription:
+        "Buy Gold bundles for StrikeBlox — secure payment, instant delivery.",
+      eyebrow: "StrikeBlox Store",
+      title: "Get Gold",
+      subtitle:
+        "Top up your Gold balance and unlock skins, cases and the Battle Pass. Payment is processed on a secure payment page, Gold is credited instantly.",
+      chooseBundle: "Choose a bundle",
+      bestValue: "Best value",
+      popular: "Popular",
+      rub: "RUB",
+      buy: "BUY",
+      howItWorks: "How it works",
+      steps: [
         {
-          tag: "Deathmatch",
-          title: "Warm up fast. Refrag faster.",
-          body: "Deathmatch keeps the guns hot between serious rounds: instant respawns, nonstop duels, and pure aim reps under pressure.",
-          image: deathmatchModeCover,
+          t: "Pick a bundle",
+          d: "Choose the Gold pack that fits you and press BUY.",
+        },
+        {
+          t: "Pay securely",
+          d: "You are redirected to a protected payment page. Cards, SBP and e-wallets are supported.",
+        },
+        {
+          t: "Gold is credited instantly",
+          d: "As soon as the payment is confirmed, Gold lands in your in-game balance.",
         },
       ],
-      armory: "Armory",
-      armoryTitle: "ARMORY",
-      armoryText:
-        "A dedicated weapon wall for RushRetake. Clean silhouettes, immediate recognition, and a presentation block that sells the loadout fantasy directly.",
-      latestIntel: "Latest Intel",
-      intelTitle: "Launch, updates, and live signal.",
-      intelFallbackDate: "March 20, 2026",
-      intelFallbackTitle: "RushRetake is live",
-      intelFallbackText:
-        "RushRetake brings quick rounds, tight gunplay, and team-focused objectives in an experience that loads in seconds.",
-      community: "Community",
-      communityTitle: "Lock in, queue up, and push the site.",
-      communityText:
-        "If the visual direction should stay fully game-first, this page is now the baseline: dark, cinematic, aggressive, and centered on RushRetake from the first viewport to the last CTA.",
-      playRushRetake: "Play RushRetake",
+      checkoutTitle: "Complete your purchase",
+      emailLabel: "Email for the receipt",
+      emailPlaceholder: "you@example.com",
+      payBtn: "Pay with AnyPay",
+      sentMsg:
+        "Thank you! The secure payment page will open shortly. Use the button again if nothing happens.",
+      methodsTitle: "Payment methods",
+      methods: "Visa, Mastercard, MIR, SBP, e-wallets, crypto",
+      secureNote:
+        "Payments are processed by AnyPay, a certified payment aggregator. We never see or store your card details.",
+      refundTitle: "Refund policy",
+      refundText:
+        "If Gold was not credited, contact support within 14 days and we will either deliver the Gold or refund the full amount. See Terms of Service for details.",
+      supportTitle: "Support",
+      supportText:
+        "Questions about a payment? Reach us in Telegram — we answer daily.",
+      openSupport: "Open support",
+      navPackages: "Bundles",
+      navPayment: "Payment",
+      playNow: "Play Now",
+      brandTitle: "StrikeBlox — tactical shooter",
+      liveOperation: "Live Operation",
+      rights: "All Rights Reserved.",
     },
     ru: {
-      metaDescription: "RushRetake это быстрый тактический шутер от NEX Platforms.",
-      eyebrow: "Тактический ретейк-шутер",
-      heroBadge: "УЖЕ ДОСТУПНО НА NEX PLATFORMS",
-      heroTitle: "RushRetake",
-      heroSubtitle:
-        "Одностраничный запуск игры, собранный вокруг одной идеи: плотные углы, быстрые рестарты, жёсткие чтения и такой темп раунда, который заставляет нажимать поиск снова.",
-      playNow: "Играть",
-      exploreGameplay: "Смотреть геймплей",
-      panelTop: "Активная операция",
-      panelTitle: "RushRetake",
-      panelText:
-        "Быстрый тактический шутер от NEX Platforms. Работает в браузере, строится вокруг раундов и держит постоянное давление.",
-      panelList: [
-        "Формат 5v5 retake",
-        "Моментальный повторный поиск",
-        "Читаемые силуэты и высокий контраст",
-      ],
-      playersReached: "Игроков охвачено",
-      tacticalRetake: "Тактический формат retake",
-      browserAccess: "Мгновенный доступ в браузере",
-      liveRelease: "Живой релиз",
-      gameplay: "Геймплей",
-      gameplayTitle: "Всё строится вокруг ретейка, а не ожидания.",
-      gameplayText:
-        "RushRetake убирает лишнее и оставляет главное: перестрелки, тайминги, контроль точки, гранаты и темп.",
-      gameplayCards: [
+      metaDescription:
+        "Покупка пакетов золота StrikeBlox — безопасная оплата и мгновенное зачисление.",
+      eyebrow: "Магазин StrikeBlox",
+      title: "Пополнение золота",
+      subtitle:
+        "Купите пакет золота и откройте скины, кейсы и Боевой пропуск. Оплата проходит на защищённой странице, золото зачисляется моментально.",
+      chooseBundle: "Выберите пакет",
+      bestValue: "Выгодно",
+      popular: "Популярный",
+      rub: "Руб.",
+      buy: "КУПИТЬ",
+      howItWorks: "Как это работает",
+      steps: [
         {
-          tag: "Deathmatch",
-          title: "Разогрейся быстро. Входи в перестрелку ещё быстрее.",
-          body: "Deathmatch держит оружие горячим между серьёзными матчами: мгновенные респавны, непрерывные дуэли и чистая тренировка аима под давлением.",
-          image: deathmatchModeCover,
+          t: "Выберите пакет",
+          d: "Найдите нужный пакет золота и нажмите КУПИТЬ.",
+        },
+        {
+          t: "Оплатите безопасно",
+          d: "Откроется защищённая страница оплаты. Поддерживаются карты, СБП и электронные кошельки.",
+        },
+        {
+          t: "Золото зачисляется сразу",
+          d: "Как только оплата подтверждена, золото появится на балансе в игре.",
         },
       ],
-      armory: "Арсенал",
-      armoryTitle: "ARMORY",
-      armoryText:
-        "Отдельная оружейная стена для RushRetake. Чистые силуэты, мгновенное распознавание и подача, которая напрямую продаёт фантазию лоадаута.",
-      latestIntel: "Новости",
-      intelTitle: "Запуск, обновления и живой сигнал.",
-      intelFallbackDate: "20 марта 2026",
-      intelFallbackTitle: "RushRetake уже в игре",
-      intelFallbackText:
-        "RushRetake даёт быстрые раунды, плотную стрельбу и командные цели в опыте, который загружается за секунды.",
-      community: "Комьюнити",
-      communityTitle: "Заходи, жми поиск и продавливай плент.",
-      communityText:
-        "Если визуальный стиль должен оставаться полностью игровым, эта страница теперь и есть база: тёмная, кинематографичная, агрессивная и сфокусированная на RushRetake от первого экрана до последнего CTA.",
-      playRushRetake: "Играть в RushRetake",
+      checkoutTitle: "Оформление покупки",
+      emailLabel: "Email для чека",
+      emailPlaceholder: "you@example.com",
+      payBtn: "Оплатить через AnyPay",
+      sentMsg:
+        "Спасибо! Защищённая страница оплаты откроется через мгновение. Если не открылась — нажмите кнопку ещё раз.",
+      methodsTitle: "Способы оплаты",
+      methods: "Visa, Mastercard, МИР, СБП, электронные кошельки, криптовалюта",
+      secureNote:
+        "Платежи обрабатывает сертифицированный платёжный агрегатор AnyPay. Данные вашей карты мы не видим и не храним.",
+      refundTitle: "Возврат средств",
+      refundText:
+        "Если золото не зачислилось — напишите в поддержку в течение 14 дней: мы доначислим золото или вернём деньги полностью. Подробности в Условиях использования.",
+      supportTitle: "Поддержка",
+      supportText: "Вопросы по оплате? Напишите в Telegram — отвечаем ежедневно.",
+      openSupport: "Открыть поддержку",
+      navPackages: "Пакеты",
+      navPayment: "Оплата",
+      playNow: "Играть",
+      brandTitle: "StrikeBlox — тактический шутер",
+      liveOperation: "Операция активна",
+      rights: "Все права защищены.",
     },
   };
   const t = copy[language];
 
-  const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const openCheckout = (id) => {
+    setSelected(id);
+    setSent(false);
+    document.getElementById("checkout")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const pay = () => {
+    setSent(true);
+    window.location.href = GAME_URL;
   };
 
   return (
     <>
       <Head>
-        <title>RushRetake</title>
-        <meta
-          name="description"
-          content={t.metaDescription}
-        />
+        <title>StrikeBlox — {t.title}</title>
+        <meta name="description" content={t.metaDescription} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <Nav />
-      <main className="homePage">
-        <Image className="heroBg" src={bg} alt="RushRetake key art" priority />
-        <div className="heroShade"></div>
+      <main className="donatePage">
+        <div className="mainWrapper donateWrapper">
+          <header className="donateHero">
+            <span className="sectionLabel">{t.eyebrow}</span>
+            <h1>{t.title}</h1>
+            <p>{t.subtitle}</p>
+          </header>
 
-        <div className="mainWrapper">
-          <section className="hero" id="game">
-            <div className="heroCopy">
-              <div className="eyebrow">{t.eyebrow}</div>
-              <div className="heroBadge">
-                <Image src={logo} alt="NEX Platforms" />
-                {t.heroBadge}
-              </div>
-              <h1 className="title">{t.heroTitle}</h1>
-              <p className="subTitle">
-                {t.heroSubtitle}
-              </p>
-              <div className="heroBtnSet">
-                <button onClick={openTelegram} className="heroBtn primary">
-                  {t.playNow}
-                </button>
-                <button onClick={() => scrollToSection("modes")} className="heroBtn secondary">
-                  {t.exploreGameplay}
-                </button>
-              </div>
-            </div>
-
-            <div className="heroPanel">
-              <div className="panelTop">{t.panelTop}</div>
-              <div className="panelMedia">
-                <Image src={gameLogo} alt="RushRetake logo" />
-              </div>
-              <div className="panelTitle">{t.panelTitle}</div>
-              <div className="panelText">{t.panelText}</div>
-              <div className="panelList">
-                {t.panelList.map((item) => (
-                  <div key={item}>{item}</div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section className="statStrip">
-            <div className="statCard">
-              <span className="value">
-                {baseConfig.users}
-                {baseConfig.user_count_unit === "million" ? "M" : ""}
-              </span>
-              <span className="label">{t.playersReached}</span>
-            </div>
-            <div className="statCard">
-              <span className="value">5v5</span>
-              <span className="label">{t.tacticalRetake}</span>
-            </div>
-            <div className="statCard">
-              <span className="value">24/7</span>
-              <span className="label">{t.browserAccess}</span>
-            </div>
-            <div className="statCard">
-              <span className="value">01</span>
-              <span className="label">{t.liveRelease}</span>
-            </div>
-          </section>
-
-          <section className="showcaseSection" id="modes">
-            <div className="sectionIntro">
-              <span className="sectionLabel">{t.gameplay}</span>
-              <h2>{t.gameplayTitle}</h2>
-              <p>{t.gameplayText}</p>
-            </div>
-
-            <div className="showcaseGrid">
-              {t.gameplayCards.map((card) => (
-                <article key={card.title} className="showcaseCard">
-                  <div className="cardImage">
-                    <Image src={card.image} alt={card.title} />
+          <section className="bundleSection" id="bundles">
+            <h2>{t.chooseBundle}</h2>
+            <div className="bundleGrid">
+              {bundles.map((b) => (
+                <article
+                  key={b.id}
+                  className={
+                    "bundleCard" + (selected === b.id ? " selected" : "")
+                  }
+                >
+                  {b.badge && (
+                    <span className="bundleBadge">
+                      {b.badge === "BEST VALUE" ? t.bestValue : t.popular}
+                    </span>
+                  )}
+                  <div className="bundleGold">
+                    <span className="goldAmount">
+                      {b.gold.toLocaleString("en-US")}
+                    </span>
+                    <span className="goldLabel">GOLD</span>
                   </div>
-                  <div className="cardCopy">
-                    <span className="cardTag">{card.tag}</span>
-                    <h3>{card.title}</h3>
-                    <p>{card.body}</p>
+                  <div className="bundlePrice">
+                    {b.price} <span>{t.rub}</span>
                   </div>
+                  <button className="buyBtn" onClick={() => openCheckout(b.id)}>
+                    {t.buy}
+                  </button>
                 </article>
               ))}
             </div>
           </section>
 
-          <section className="operationSection">
-            <article className="armoryFeature">
-              <div className="armoryImage">
-                <Image src={rrArsenal} alt="RushRetake armory" />
-              </div>
-              <div className="armoryCopy">
-                <span className="sectionLabel">{t.armory}</span>
-                <h2>{t.armoryTitle}</h2>
-                <p>{t.armoryText}</p>
-              </div>
-            </article>
+          <section className="stepsSection">
+            <h2>{t.howItWorks}</h2>
+            <div className="stepsGrid">
+              {t.steps.map((s, i) => (
+                <article key={s.t} className="stepCard">
+                  <span className="stepNum">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{s.t}</h3>
+                  <p>{s.d}</p>
+                </article>
+              ))}
+            </div>
           </section>
 
-          <section className="intelSection" id="intel">
-            <div className="sectionHeader">
-              <span className="sectionLabel">{t.latestIntel}</span>
-              <h2>{t.intelTitle}</h2>
-            </div>
-
-            <article className="intelLead intelLeadWide">
-              <Image src={bg} alt="RushRetake live release" />
-              <div className="intelOverlay">
-                <span>{language === "ru" ? t.intelFallbackDate : launchNews?.date || t.intelFallbackDate}</span>
-                <h3>{language === "ru" ? t.intelFallbackTitle : launchNews?.shortTitle || t.intelFallbackTitle}</h3>
-                <p>
-                  {language === "ru"
-                    ? t.intelFallbackText
-                    : launchNews?.article || t.intelFallbackText}
-                </p>
+          <section className="checkoutSection" id="checkout">
+            <div className="checkoutCard">
+              <h2>{t.checkoutTitle}</h2>
+              <div className="checkoutBundle">
+                {bundles
+                  .filter((b) => b.id === selected)
+                  .map((b) => (
+                    <span key={b.id}>
+                      {b.gold.toLocaleString("en-US")} GOLD — {b.price} {t.rub}
+                    </span>
+                  ))}
               </div>
-            </article>
+              <label className="checkoutLabel" htmlFor="donate-email">
+                {t.emailLabel}
+              </label>
+              <input
+                id="donate-email"
+                className="checkoutInput"
+                type="email"
+                placeholder={t.emailPlaceholder}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              <button className="payBtn" onClick={pay}>
+                {t.payBtn}
+              </button>
+              {sent && <div className="checkoutSent">{t.sentMsg}</div>}
+              <p className="checkoutSecure">
+                <i className="ri-shield-check-line"></i> {t.secureNote}
+              </p>
+            </div>
           </section>
 
-          <section className="communitySection" id="community">
-            <div className="communityCopy">
-              <span className="sectionLabel">{t.community}</span>
-              <h2>{t.communityTitle}</h2>
-              <p>{t.communityText}</p>
-            </div>
-            <div className="communityActions">
-              <button onClick={openTelegram}>{t.playRushRetake}</button>
-              <button onClick={() => scrollToSection("intel")}>{t.latestIntel}</button>
-            </div>
+          <section className="payInfoGrid">
+            <article className="payInfoCard">
+              <i className="ri-bank-card-line"></i>
+              <h3>{t.methodsTitle}</h3>
+              <p>{t.methods}</p>
+            </article>
+            <article className="payInfoCard">
+              <i className="ri-refund-2-line"></i>
+              <h3>{t.refundTitle}</h3>
+              <p>{t.refundText}</p>
+            </article>
+            <article className="payInfoCard">
+              <i className="ri-customer-service-2-line"></i>
+              <h3>{t.supportTitle}</h3>
+              <p>{t.supportText}</p>
+              <button
+                className="supportBtn"
+                onClick={() => (window.location.href = GAME_URL)}
+              >
+                {t.openSupport}
+              </button>
+            </article>
           </section>
 
           <Footer />

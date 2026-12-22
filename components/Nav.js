@@ -5,47 +5,26 @@ import { useLanguage } from "./LanguageContext";
 
 export default function Nav() {
   const router = useRouter();
-  const isHome = router.pathname === "/";
   const { language, setLanguage } = useLanguage();
   const openTelegram = () => {
-    window.location.href = "https://t.me/RushRetake";
+    window.location.href = "https://t.me/StrikeBlox";
   };
   const copy = {
     en: {
-      homeNav: [
-        { title: "Game", id: "game" },
-        { title: "Modes", id: "modes" },
-        { title: "Intel", id: "intel" },
-        { title: "Community", id: "community" },
+      links: [
+        { title: "Bundles", id: "bundles" },
+        { title: "Payment", id: "checkout" },
       ],
-      siteNav: [
-        { title: "Home", href: "/" },
-        { title: "Careers", href: "/careers" },
-        { title: "Policies", href: "/policies" },
-        { title: "Privacy", href: "/privacy" },
-      ],
-      brandHome: "NEX Platforms",
-      brandSite: "NEX Platforms",
+      brand: "StrikeBlox",
       playNow: "Play Now",
-      help: "Help",
     },
     ru: {
-      homeNav: [
-        { title: "Игра", id: "game" },
-        { title: "Режимы", id: "modes" },
-        { title: "Новости", id: "intel" },
-        { title: "Комьюнити", id: "community" },
+      links: [
+        { title: "Пакеты", id: "bundles" },
+        { title: "Оплата", id: "checkout" },
       ],
-      siteNav: [
-        { title: "Главная", href: "/" },
-        { title: "Карьера", href: "/careers" },
-        { title: "Политики", href: "/policies" },
-        { title: "Приватность", href: "/privacy" },
-      ],
-      brandHome: "NEX Platforms",
-      brandSite: "NEX Platforms",
+      brand: "StrikeBlox",
       playNow: "Играть",
-      help: "Помощь",
     },
   };
   const t = copy[language];
@@ -64,31 +43,20 @@ export default function Nav() {
       <div className="mainWrapper">
         <div className="logo" onClick={() => router.push("/")}>
           <Image alt="Logo" src={Logo} />
-          {isHome ? t.brandHome : t.brandSite}
+          {t.brand}
         </div>
 
         <div className="links">
-          {isHome
-            ? t.homeNav.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="nav-link"
-                  onClick={() => goToSection(item.id)}
-                >
-                  {item.title}
-                </button>
-              ))
-            : t.siteNav.map((item) => (
-                <button
-                  key={item.href}
-                  type="button"
-                  className="nav-link"
-                  onClick={() => router.push(item.href)}
-                >
-                  {item.title}
-                </button>
-              ))}
+          {t.links.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="nav-link"
+              onClick={() => goToSection(item.id)}
+            >
+              {item.title}
+            </button>
+          ))}
         </div>
 
         <div className="right-bar">
@@ -108,12 +76,9 @@ export default function Nav() {
               EN
             </button>
           </div>
-          <div
-            onClick={() => (isHome ? openTelegram() : router.push("/help"))}
-            className="nav-btn nav-contact"
-          >
-            <i className={isHome ? "ri-sword-line" : "ri-question-line"}></i>
-            {isHome ? t.playNow : t.help}
+          <div onClick={openTelegram} className="nav-btn nav-contact">
+            <i className="ri-sword-line"></i>
+            {t.playNow}
           </div>
         </div>
       </div>
