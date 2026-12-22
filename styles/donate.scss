@@ -150,12 +150,12 @@
             z-index: 0;
         }
 
-        /* diagonal gold wedge behind the artwork */
+        /* diagonal gold wedge sitting on the seam before the artwork */
         .heroBand {
             position: absolute;
             top: -45%;
-            right: -8%;
-            width: 44%;
+            right: 53%;
+            width: 88px;
             height: 200%;
             transform: skewX(-13deg);
             background: linear-gradient(
@@ -164,9 +164,9 @@
                 #e8951f 42%,
                 #b8640c 100%
             );
-            box-shadow: 0 0 100px rgba(232, 149, 31, 0.35);
+            box-shadow: 0 0 70px rgba(232, 149, 31, 0.45);
             pointer-events: none;
-            z-index: 0;
+            z-index: 1;
         }
 
         .heroCopy {

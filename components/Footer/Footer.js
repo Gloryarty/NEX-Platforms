@@ -13,7 +13,7 @@ export default function Footer() {
   const copy = {
     en: {
       brand: "StrikeBlox",
-      heroTitle: "Fast-paced tactical shooter by NEX Platforms.",
+      heroTitle: "Fast-paced tactical shooter.",
       location: "Live Operation",
       playNow: "Play Now",
       donate: "Donate",
@@ -22,7 +22,7 @@ export default function Footer() {
     },
     ru: {
       brand: "StrikeBlox",
-      heroTitle: "Быстрый тактический шутер от NEX Platforms.",
+      heroTitle: "Быстрый тактический шутер.",
       location: "Операция активна",
       playNow: "Играть",
       donate: "Донат",

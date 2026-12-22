@@ -11,7 +11,7 @@ footer {
     &:after {
         position: absolute;
         content: "";
-        background: linear-gradient(180deg, #0c131b 0%, #091018 100%);
+        background: linear-gradient(180deg, #15171b 0%, #101216 100%);
         inset: 0;
         width: 100vw;
         height: 100%;
@@ -27,10 +27,15 @@ footer {
         gap: 1rem;
         padding: 1.5rem;
         margin: 0;
-        border: 1px solid var(--line);
+        border: 1px solid var(--cs-line);
+        border-left: 3px solid var(--cs-orange);
         background:
-            linear-gradient(90deg, rgba(12, 19, 27, .97) 0%, rgba(12, 19, 27, .82) 60%, rgba(12, 19, 27, .96) 100%),
-            url("/res/company_page_sub_section_hero.png") center/cover no-repeat;
+            repeating-linear-gradient(
+                74deg,
+                transparent 0 15px,
+                rgba(255, 255, 255, .035) 15px 16px
+            ),
+            linear-gradient(180deg, #1e222a 0%, #171a20 100%);
 
         .lCont, .rCont {
             display: flex;
