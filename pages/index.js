@@ -152,20 +152,19 @@ export default function Donate() {
       <main className="donatePage">
         <div className="mainWrapper donateWrapper">
           <header className="donateHero">
-            <div className="heroBg" aria-hidden="true">
+            <div className="heroCopy">
+              <span className="sectionLabel">{t.eyebrow}</span>
+              <h1>{t.title}</h1>
+              <p>{t.subtitle}</p>
+            </div>
+            <div className="heroArt" aria-hidden="true">
               <Image
                 src={sbCover}
                 alt=""
                 fill
                 priority
-                sizes="100vw"
+                sizes="(max-width: 768px) 100vw, 55vw"
               />
-            </div>
-            <div className="heroShade" aria-hidden="true" />
-            <div className="heroCopy">
-              <span className="sectionLabel">{t.eyebrow}</span>
-              <h1>{t.title}</h1>
-              <p>{t.subtitle}</p>
             </div>
           </header>
 

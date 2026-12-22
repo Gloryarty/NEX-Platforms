@@ -27,62 +27,36 @@
     .donateHero {
         position: relative;
         display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        text-align: center;
-        min-height: 500px;
-        padding: 40px 24px 46px;
+        align-items: center;
+        gap: 20px;
+        min-height: 380px;
+        padding: 28px 0 28px 40px;
         overflow: hidden;
         border-radius: 20px;
         border: 1px solid rgba(242, 193, 78, 0.25);
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-
-        .heroBg {
-            position: absolute;
-            inset: 0;
-
-            img {
-                object-fit: cover;
-                object-position: center 12%;
-            }
-        }
-
-        .heroShade {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                    180deg,
-                    rgba(9, 12, 17, 0.42) 0%,
-                    rgba(9, 12, 17, 0.04) 26%,
-                    rgba(9, 12, 17, 0.45) 58%,
-                    rgba(9, 12, 17, 0.9) 82%,
-                    rgba(9, 12, 17, 0.97) 100%
-                ),
-                linear-gradient(
-                    90deg,
-                    rgba(9, 12, 17, 0.4) 0%,
-                    rgba(9, 12, 17, 0.1) 45%,
-                    rgba(9, 12, 17, 0) 100%
-                );
-        }
+        background: radial-gradient(
+                90% 130% at 6% 50%,
+                rgba(242, 193, 78, 0.1),
+                transparent 62%
+            ),
+            linear-gradient(180deg, #131922 0%, #0c1117 100%);
 
         .heroCopy {
             position: relative;
             z-index: 1;
-            max-width: 680px;
+            flex: 1 1 46%;
+            max-width: 560px;
 
             .sectionLabel {
                 text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
-                background: rgba(9, 12, 17, 0.55);
-                padding: 6px 14px;
-                border-radius: 999px;
-                border: 1px solid rgba(242, 193, 78, 0.3);
             }
         }
 
         h1 {
             margin: 0 0 14px;
-            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+            text-align: left;
             background: linear-gradient(180deg, #fff4d0 0%, #f2c14e 55%, #c98f1f 100%);
             -webkit-background-clip: text;
             background-clip: text;
@@ -92,11 +66,24 @@
         }
 
         p {
-            max-width: 640px;
-            margin: 0 auto;
+            margin: 0;
+            text-align: left;
             color: #d8dee8;
             line-height: 1.6;
             text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+        }
+
+        .heroArt {
+            position: relative;
+            flex: 1 1 54%;
+            align-self: stretch;
+            margin: -28px 0 -28px 0;
+            min-width: 0;
+
+            img {
+                object-fit: contain;
+                object-position: center;
+            }
         }
     }
 
@@ -592,11 +579,32 @@
         }
 
         .donateHero {
-            min-height: 420px;
-            padding: 28px 14px 32px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            min-height: 0;
+            padding: 0;
 
-            .heroBg img {
-                object-position: center 8%;
+            .heroArt {
+                order: -1;
+                flex: none;
+                height: 210px;
+                margin: 0;
+            }
+
+            .heroCopy {
+                flex: none;
+                max-width: none;
+                padding: 22px 18px 28px;
+            }
+
+            h1,
+            p {
+                text-align: center;
+            }
+
+            p {
+                margin: 0 auto;
             }
         }
 
