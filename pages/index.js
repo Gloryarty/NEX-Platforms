@@ -1,8 +1,10 @@
 import Head from "next/head";
+import Image from "next/image";
 import { useState } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer/Footer";
 import { useLanguage } from "../components/LanguageContext";
+import goldPack from "../res/gold_pack.jpg";
 
 const GAME_URL = "https://t.me/StrikeBlox";
 
@@ -14,6 +16,8 @@ const bundles = [
   { id: "g150", gold: 150, price: "125", badge: null },
   { id: "g75", gold: 75, price: "80", badge: null },
 ];
+
+const priceNum = (p) => parseInt(p.replace(/\s/g, ""), 10);
 
 export default function Donate() {
   const { language } = useLanguage();
@@ -33,6 +37,7 @@ export default function Donate() {
       bestValue: "Best value",
       popular: "Popular",
       rub: "RUB",
+      perThousand: "≈ {v} RUB / 1000 GOLD",
       buy: "BUY",
       howItWorks: "How it works",
       steps: [
@@ -61,7 +66,7 @@ export default function Donate() {
         "Payments are processed by AnyPay, a certified payment aggregator. We never see or store your card details.",
       refundTitle: "Refund policy",
       refundText:
-        "If Gold was not credited, contact support within 14 days and we will either deliver the Gold or refund the full amount. See Terms of Service for details.",
+        "If Gold was not credited, contact support within 14 days and we will either deliver the Gold or refund the full amount.",
       supportTitle: "Support",
       supportText:
         "Questions about a payment? Reach us in Telegram — we answer daily.",
@@ -69,9 +74,6 @@ export default function Donate() {
       navPackages: "Bundles",
       navPayment: "Payment",
       playNow: "Play Now",
-      brandTitle: "StrikeBlox — tactical shooter",
-      liveOperation: "Live Operation",
-      rights: "All Rights Reserved.",
     },
     ru: {
       metaDescription:
@@ -84,6 +86,7 @@ export default function Donate() {
       bestValue: "Выгодно",
       popular: "Популярный",
       rub: "Руб.",
+      perThousand: "≈ {v} Руб. / 1000 GOLD",
       buy: "КУПИТЬ",
       howItWorks: "Как это работает",
       steps: [
@@ -112,16 +115,13 @@ export default function Donate() {
         "Платежи обрабатывает сертифицированный платёжный агрегатор AnyPay. Данные вашей карты мы не видим и не храним.",
       refundTitle: "Возврат средств",
       refundText:
-        "Если золото не зачислилось — напишите в поддержку в течение 14 дней: мы доначислим золото или вернём деньги полностью. Подробности в Условиях использования.",
+        "Если золото не зачислилось — напишите в поддержку в течение 14 дней: мы доначислим золото или вернём деньги полностью.",
       supportTitle: "Поддержка",
       supportText: "Вопросы по оплате? Напишите в Telegram — отвечаем ежедневно.",
       openSupport: "Открыть поддержку",
       navPackages: "Пакеты",
       navPayment: "Оплата",
       playNow: "Играть",
-      brandTitle: "StrikeBlox — тактический шутер",
-      liveOperation: "Операция активна",
-      rights: "Все права защищены.",
     },
   };
   const t = copy[language];
@@ -137,6 +137,8 @@ export default function Donate() {
     window.location.href = GAME_URL;
   };
 
+  const artScale = (gold) => 0.82 + (gold / 5200) * 0.45;
+
   return (
     <>
       <Head>
@@ -149,9 +151,14 @@ export default function Donate() {
       <main className="donatePage">
         <div className="mainWrapper donateWrapper">
           <header className="donateHero">
-            <span className="sectionLabel">{t.eyebrow}</span>
-            <h1>{t.title}</h1>
-            <p>{t.subtitle}</p>
+            <div className="heroArt" aria-hidden="true">
+              <Image src={goldPack} alt="" fill priority />
+            </div>
+            <div className="heroCopy">
+              <span className="sectionLabel">{t.eyebrow}</span>
+              <h1>{t.title}</h1>
+              <p>{t.subtitle}</p>
+            </div>
           </header>
 
           <section className="bundleSection" id="bundles">
@@ -161,26 +168,45 @@ export default function Donate() {
                 <article
                   key={b.id}
                   className={
-                    "bundleCard" + (selected === b.id ? " selected" : "")
+                    "bundleCard" +
+                    (selected === b.id ? " selected" : "") +
+                    (b.badge === "BEST VALUE" ? " featured" : "")
                   }
                 >
+                  <div
+                    className="bundleArt"
+                    style={{ "--art-scale": artScale(b.gold) }}
+                    aria-hidden="true"
+                  >
+                    <Image src={goldPack} alt="" fill sizes="(max-width: 640px) 45vw, 220px" />
+                  </div>
                   {b.badge && (
                     <span className="bundleBadge">
                       {b.badge === "BEST VALUE" ? t.bestValue : t.popular}
                     </span>
                   )}
-                  <div className="bundleGold">
-                    <span className="goldAmount">
-                      {b.gold.toLocaleString("en-US")}
-                    </span>
-                    <span className="goldLabel">GOLD</span>
+                  <div className="bundleBody">
+                    <div className="bundleGold">
+                      <span className="goldAmount">
+                        {b.gold.toLocaleString("en-US")}
+                      </span>
+                      <span className="goldLabel">GOLD</span>
+                    </div>
+                    <div className="bundleMeta">
+                      <div className="bundlePrice">
+                        {b.price} <span>{t.rub}</span>
+                      </div>
+                      <div className="bundlePer">
+                        {t.perThousand.replace(
+                          "{v}",
+                          Math.round(priceNum(b.price) / b.gold * 1000)
+                        )}
+                      </div>
+                    </div>
+                    <button className="buyBtn" onClick={() => openCheckout(b.id)}>
+                      <span>{t.buy}</span>
+                    </button>
                   </div>
-                  <div className="bundlePrice">
-                    {b.price} <span>{t.rub}</span>
-                  </div>
-                  <button className="buyBtn" onClick={() => openCheckout(b.id)}>
-                    {t.buy}
-                  </button>
                 </article>
               ))}
             </div>
@@ -201,6 +227,9 @@ export default function Donate() {
 
           <section className="checkoutSection" id="checkout">
             <div className="checkoutCard">
+              <div className="checkoutArt" aria-hidden="true">
+                <Image src={goldPack} alt="" fill sizes="160px" />
+              </div>
               <h2>{t.checkoutTitle}</h2>
               <div className="checkoutBundle">
                 {bundles
