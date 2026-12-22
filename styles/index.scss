@@ -79,15 +79,26 @@ main {
 :root {
     --font: "Stratum2", "Noto Sans", sans-serif;
     --display-font: "Stratum2 Condensed", "Stratum2", "Noto Sans", sans-serif;
-    --background: #0b0f14;
-    --background2: #111923;
+    --background: #15171b;
+    --background2: #1b1f26;
     --accent: #d7b46a;
     --accent-strong: #f2c14e;
-    --text: #f4efe3;
-    --sub-text: #9ba5b4;
+    --text: #ffffff;
+    --sub-text: #a7aeb4;
     --line: #ffffff1c;
-    --panel: #121a24;
-    --panel-strong: #182230;
+    --panel: #1b1f26;
+    --panel-strong: #22262e;
+
+    /* Counter-Strike 2 design tokens */
+    --cs-bg: #15171b;
+    --cs-panel: #1b1f26;
+    --cs-line: #464b58;
+    --cs-orange: #e8951f;
+    --cs-orange-deep: #b8640c;
+    --cs-blue: #3281ac;
+    --cs-muted: #868f98;
+    --cs-radius: 2px;
+    --cs-track: 0.14em;
 
     --legion-accent: #d7b46a;
     --legion-overlay: brightness(0) invert(1);
@@ -117,11 +128,11 @@ main {
 }
 
 [data-theme="dark"] {
-    --background: #0b0f14;
-    --background2: #111923;
+    --background: #15171b;
+    --background2: #1b1f26;
     --accent: #d7b46a;
-    --text: #f4efe3;
-    --sub-text: #9ba5b4;
+    --text: #ffffff;
+    --sub-text: #a7aeb4;
 
     --legion-accent: #d7b46a;
     --legion-overlay: brightness(0) invert(0);

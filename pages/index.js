@@ -152,11 +152,31 @@ export default function Donate() {
       <main className="donatePage">
         <div className="mainWrapper donateWrapper">
           <header className="donateHero">
+            <div className="heroStripes" aria-hidden="true" />
+            <div className="heroBand" aria-hidden="true" />
+
             <div className="heroCopy">
               <span className="sectionLabel">{t.eyebrow}</span>
               <h1>{t.title}</h1>
               <p>{t.subtitle}</p>
+              <div className="heroCta">
+                <button
+                  type="button"
+                  className="csBtn csBtnGold"
+                  onClick={() => openCheckout(bundles[0].id)}
+                >
+                  {t.heroBuy || t.buy}
+                </button>
+                <button
+                  type="button"
+                  className="csBtn csBtnGhost"
+                  onClick={() => (window.location.href = GAME_URL)}
+                >
+                  {t.openSupport}
+                </button>
+              </div>
             </div>
+
             <div className="heroArt" aria-hidden="true">
               <Image
                 src={sbCover}
