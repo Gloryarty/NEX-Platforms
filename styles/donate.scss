@@ -26,37 +26,48 @@
 
     .donateHero {
         position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         text-align: center;
-        padding: 64px 0 24px;
+        min-height: 380px;
+        padding: 72px 24px 56px;
         overflow: hidden;
         border-radius: 20px;
+        border: 1px solid rgba(242, 193, 78, 0.25);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 
-        .heroArt {
+        .heroBg {
             position: absolute;
-            inset: -8% -4%;
-            mix-blend-mode: screen;
-            opacity: 0.5;
-            pointer-events: none;
-            -webkit-mask-image: radial-gradient(
-                75% 85% at 50% 45%,
-                #000 40%,
-                transparent 78%
-            );
-            mask-image: radial-gradient(
-                75% 85% at 50% 45%,
-                #000 40%,
-                transparent 78%
-            );
+            inset: 0;
 
             img {
-                object-fit: contain;
-                animation: heroFloat 7s ease-in-out infinite alternate;
+                object-fit: cover;
+                object-position: 62% center;
             }
+        }
+
+        .heroShade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                    90deg,
+                    rgba(9, 12, 17, 0.92) 0%,
+                    rgba(9, 12, 17, 0.78) 42%,
+                    rgba(9, 12, 17, 0.45) 100%
+                ),
+                linear-gradient(
+                    180deg,
+                    rgba(9, 12, 17, 0.55) 0%,
+                    transparent 30%,
+                    rgba(9, 12, 17, 0.75) 100%
+                );
         }
 
         .heroCopy {
             position: relative;
             z-index: 1;
+            max-width: 640px;
         }
 
         h1 {
@@ -66,15 +77,16 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            filter: drop-shadow(0 6px 24px rgba(242, 193, 78, 0.35));
+            filter: drop-shadow(0 6px 24px rgba(242, 193, 78, 0.35))
+                drop-shadow(0 3px 10px rgba(0, 0, 0, 0.9));
         }
 
         p {
             max-width: 640px;
             margin: 0 auto;
-            color: var(--sub-text);
+            color: #d8dee8;
             line-height: 1.6;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
         }
     }
 
@@ -546,15 +558,6 @@
         }
     }
 
-    @keyframes heroFloat {
-        from {
-            transform: translateY(0) scale(1);
-        }
-        to {
-            transform: translateY(-14px) scale(1.03);
-        }
-    }
-
     @keyframes badgeShine {
         from {
             background-position: 250% 0;
@@ -566,7 +569,6 @@
 
     @media (prefers-reduced-motion: reduce) {
         .bundleArt,
-        .heroArt img,
         .bundleBadge::after {
             animation: none;
         }

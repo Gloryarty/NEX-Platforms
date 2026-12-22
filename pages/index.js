@@ -5,6 +5,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer/Footer";
 import { useLanguage } from "../components/LanguageContext";
 import goldPack from "../res/gold_pack.jpg";
+import sbCover from "../res/sb_cover.jpg";
 
 const GAME_URL = "https://t.me/StrikeBlox";
 
@@ -151,9 +152,16 @@ export default function Donate() {
       <main className="donatePage">
         <div className="mainWrapper donateWrapper">
           <header className="donateHero">
-            <div className="heroArt" aria-hidden="true">
-              <Image src={goldPack} alt="" fill priority />
+            <div className="heroBg" aria-hidden="true">
+              <Image
+                src={sbCover}
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+              />
             </div>
+            <div className="heroShade" aria-hidden="true" />
             <div className="heroCopy">
               <span className="sectionLabel">{t.eyebrow}</span>
               <h1>{t.title}</h1>
