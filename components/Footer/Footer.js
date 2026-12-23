@@ -19,6 +19,8 @@ export default function Footer() {
       donate: "Donate",
       support: "Support",
       rights: "All Rights Reserved.",
+      terms: "User Agreement",
+      privacy: "Privacy Policy",
     },
     ru: {
       brand: "StrikeBlox",
@@ -28,6 +30,8 @@ export default function Footer() {
       donate: "Донат",
       support: "Поддержка",
       rights: "Все права защищены.",
+      terms: "Пользовательское соглашение",
+      privacy: "Политика конфиденциальности",
     },
   };
   const t = copy[language];
@@ -57,6 +61,10 @@ export default function Footer() {
             {t.donate}
           </button>
         </div>
+      </div>
+      <div className="footerLegal">
+        <a href="/user-agreement/">{t.terms}</a>
+        <a href="/privacy-policy/">{t.privacy}</a>
       </div>
       <div className="footerEnd">
         {baseConfig.service_till} {t.brand} - {t.rights}

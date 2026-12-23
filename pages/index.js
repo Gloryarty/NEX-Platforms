@@ -175,6 +175,10 @@ export default function Donate() {
       errRateLimit: "Too many attempts. Wait a minute and try again.",
       secureNote:
         "Payments are processed by AnyPay, a certified payment aggregator. We never see or store your card details.",
+      consentNote: "By continuing you agree to the",
+      consentTerms: "User Agreement",
+      consentAnd: "and",
+      consentPrivacy: "Privacy Policy",
       methodsTitle: "Payment methods",
       methods: "Visa, Mastercard, MIR, SBP, e-wallets, crypto",
       refundTitle: "Refund policy",
@@ -310,6 +314,10 @@ export default function Donate() {
       errRateLimit: "Слишком много попыток. Подождите минуту.",
       secureNote:
         "Платежи обрабатывает сертифицированный платёжный агрегатор AnyPay. Данные вашей карты мы не видим и не храним.",
+      consentNote: "Продолжая, вы соглашаетесь с",
+      consentTerms: "Пользовательским соглашением",
+      consentAnd: "и",
+      consentPrivacy: "Политикой конфиденциальности",
       methodsTitle: "Способы оплаты",
       methods: "Visa, Mastercard, МИР, СБП, электронные кошельки, криптовалюта",
       refundTitle: "Возврат средств",
@@ -901,6 +909,12 @@ export default function Donate() {
                 <div className="checkoutError">{t.errRateLimit}</div>
               )}
 
+              <p className="checkoutConsent">
+                {t.consentNote}{" "}
+                <a href="/user-agreement/">{t.consentTerms}</a>{" "}
+                {t.consentAnd}{" "}
+                <a href="/privacy-policy/">{t.consentPrivacy}</a>.
+              </p>
               <button className="payBtn" onClick={pay} disabled={busy}>
                 {busy ? t.busyMsg : t.payBtn}
               </button>
