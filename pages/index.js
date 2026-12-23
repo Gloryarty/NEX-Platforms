@@ -34,14 +34,14 @@ const specialProducts = [
     id: "Egypt_Case",
     kind: "case",
     name: "Egypt Case",
-    nameRu: "???? Egypt",
+    nameRu: "Кейс Egypt",
     price: 1900,
     priceText: "1 900",
     image: egyptCaseImg,
     banner: "GOLD",
     bannerColor: "gold",
     note: "Case",
-    noteRu: "????",
+    noteRu: "Кейс",
   },
   {
     id: "MusicKit_Tesla",
@@ -657,8 +657,8 @@ export default function Donate() {
           </section>
 
           <section className="bundleSection specialSection" id="items">
-            <span className="sectionLabel">{language === "ru" ? "?????? ??????" : "Special items"}</span>
-            <h2>{language === "ru" ? "????? ? ??????" : "Cases & Kits"}</h2>
+            <span className="sectionLabel">{language === "ru" ? "Особые товары" : "Special items"}</span>
+            <h2>{language === "ru" ? "Кейсы и наборы" : "Cases & Kits"}</h2>
             <div className="bundleGrid specialGrid">
               {specialProducts.map((p) => (
                 <article
@@ -673,7 +673,7 @@ export default function Donate() {
                     <Image src={p.image} alt={p.name} fill sizes="(max-width: 640px) 60vw, 260px" style={{ objectFit: "contain", padding: "10px" }} />
                   </div>
                   <span className={"bundleBadge specialBadge " + (p.bannerColor === "gold" ? "badgeGold" : "badgeBlue")}>
-                    {p.bannerColor === "gold" ? (language === "ru" ? "???????" : "GOLD") : (language === "ru" ? "??????" : "RARE")}
+                    {p.bannerColor === "gold" ? (language === "ru" ? "ЗОЛОТОЙ" : "GOLD") : (language === "ru" ? "РЕДКИЙ" : "RARE")}
                   </span>
                   <div className="bundleBody">
                     <div className="bundleGold">
@@ -686,8 +686,8 @@ export default function Donate() {
                       </div>
                       <div className="bundlePer">
                         {p.kind === "case"
-                          ? (language === "ru" ? "?????????? ?????? ? ????" : "Instant in-game delivery")
-                          : (language === "ru" ? "??????????? ????? � ?????????" : "Music kit � instant delivery")}
+                          ? (language === "ru" ? "Мгновенная выдача в игру" : "Instant in-game delivery")
+                          : (language === "ru" ? "Музыкальный набор · мгновенно" : "Music kit · instant delivery")}
                       </div>
                     </div>
                     <button className="buyBtn" onClick={() => openProductCheckout(p)}>

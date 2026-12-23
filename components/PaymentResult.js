@@ -30,6 +30,7 @@ export default function PaymentResult({ kind }) {
       statusTitle: "Payment status",
       checking: "Checking the payment status…",
       granted: "Gold has been added to your balance: {n} GOLD",
+      grantedItem: "Payment confirmed — your purchase has been delivered to the account.",
       creditedSoon: "Payment confirmed — Gold is being credited right now.",
       processing:
         "The payment is still being processed. This usually takes under a minute — the page refreshes itself.",
@@ -47,6 +48,7 @@ export default function PaymentResult({ kind }) {
       statusTitle: "Статус оплаты",
       checking: "Проверяем статус платежа…",
       granted: "Золото зачислено на баланс: {n} GOLD",
+      grantedItem: "Оплата подтверждена — покупка выдана на аккаунт.",
       creditedSoon: "Оплата подтверждена — золото зачисляется прямо сейчас.",
       processing:
         "Платёж ещё обрабатывается. Обычно это занимает меньше минуты — страница обновится сама.",
