@@ -373,7 +373,7 @@ export default function Donate() {
         } else if (data.error === "account_banned") {
           setProfile({ state: "banned", nickname: "", accountId: "" });
         } else if (response.status === 429) {
-          setProfile({ state: "idle", nickname: "", accountId: "" });
+          setProfile({ state: "ratelimited", nickname: "", accountId: "" });
         } else {
           setProfile({ state: "error", nickname: "", accountId: "" });
         }
@@ -424,7 +424,9 @@ export default function Donate() {
             ? t.errAccountBanned
             : profile.state === "error"
               ? t.errNetwork
-              : t.errProfilePending
+              : profile.state === "ratelimited"
+                ? t.errRateLimit
+                : t.errProfilePending
       );
       return;
     }
@@ -732,6 +734,9 @@ export default function Donate() {
               )}
               {profile.state === "error" && (
                 <div className="checkoutError">{t.errNetwork}</div>
+              )}
+              {profile.state === "ratelimited" && (
+                <div className="checkoutError">{t.errRateLimit}</div>
               )}
 
               <button className="payBtn" onClick={pay} disabled={busy}>
