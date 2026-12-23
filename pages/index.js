@@ -342,11 +342,11 @@ export default function Donate() {
   useEffect(() => {
     const value = account.trim();
 
-    if (value.length < 3) {
+    if (!value) {
       setProfile({ state: "idle", nickname: "", accountId: "" });
       return undefined;
     }
-    if (!/^[A-Za-z0-9_-]{3,40}$/.test(value)) {
+    if (!/^[A-Za-z0-9_-]{1,40}$/.test(value)) {
       setProfile({ state: "invalid", nickname: "", accountId: "" });
       return undefined;
     }
@@ -412,7 +412,7 @@ export default function Donate() {
     }
     // The lookup only starts at 3+ characters, so validate the format locally
     // first — otherwise a short input reports "lookup not finished" forever.
-    if (!/^[A-Za-z0-9_-]{3,40}$/.test(trimmedAccount)) {
+    if (!/^[A-Za-z0-9_-]{1,40}$/.test(trimmedAccount)) {
       setPayError(t.errAccountInvalid);
       return;
     }
