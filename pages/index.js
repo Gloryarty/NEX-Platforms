@@ -8,6 +8,7 @@ import goldPack from "../res/gold_pack.jpg";
 import sbCover from "../res/sb_cover.jpg";
 import egyptCaseImg from "../res/egypt_case.png";
 import teslaKitImg from "../res/tesla_music_kit.png";
+import Logo from "../res/Logo.png";
 
 const GAME_URL = "https://t.me/StrikeBlox";
 const SUPPORT_EMAIL = "nexplatforms@gmail.com";
@@ -110,6 +111,12 @@ export default function Donate() {
   const [cMessage, setCMessage] = useState("");
   const [formError, setFormError] = useState("");
   const [formSent, setFormSent] = useState(false);
+  const [pageLoading, setPageLoading] = useState(true);
+
+  useEffect(() => {
+    const t = setTimeout(() => setPageLoading(false), 1800);
+    return () => clearTimeout(t);
+  }, []);
 
   const copy = {
     en: {
@@ -592,9 +599,16 @@ export default function Donate() {
         <title>StrikeBlox — {t.title}</title>
         <meta name="description" content={t.metaDescription} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="apple-touch-icon" href="/favicon.png" />
       </Head>
       <Nav />
+      <div className={`pageLoader${pageLoading ? "" : " is-hidden"}`} aria-hidden={!pageLoading}>
+        <div className="pageLoaderInner">
+          <Image src={Logo} alt="StrikeBlox" className="pageLoaderLogo" width={220} height={220} priority />
+          <div className="pageLoaderBar"><span /></div>
+        </div>
+      </div>
       <main className="donatePage">
         <div className="mainWrapper donateWrapper">
           <header className="donateHero">
