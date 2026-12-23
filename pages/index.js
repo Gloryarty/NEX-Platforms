@@ -70,10 +70,30 @@ export default function Donate() {
 
   useEffect(() => {
     try {
+      const params = new URLSearchParams(window.location.search);
+      const qpProduct = String(params.get("product") || params.get("productId") || params.get("caseId") || params.get("pack") || params.get("packId") || "").trim();
+      const qpAccount = String(params.get("account") || params.get("accountId") || params.get("id") || params.get("public_id") || "").trim();
+      const qpEmail = String(params.get("email") || "").trim();
+
       const savedEmail = window.localStorage.getItem("sb-donate-email");
       const savedAccount = window.localStorage.getItem("sb-donate-account");
-      if (savedEmail) setEmail(savedEmail);
-      if (savedAccount) setAccount(savedAccount);
+
+      const nextEmail = qpEmail || savedEmail || "";
+      const nextAccount = qpAccount || savedAccount || "";
+      if (nextEmail) setEmail(nextEmail);
+      if (nextAccount) setAccount(nextAccount);
+
+      if (qpProduct) {
+        const bundle = bundles.find((b) => b.id === qpProduct);
+        const special = specialProducts.find((p) => p.id === qpProduct || p.kind === qpProduct);
+        if (bundle) setSelection({ type: "gold", id: bundle.id });
+        else if (special) setSelection({ type: special.kind, id: special.id });
+
+        // Jump to checkout when a product was explicitly chosen.
+        setTimeout(() => {
+          document.getElementById("checkout")?.scrollIntoView({ behavior: "smooth" });
+        }, 120);
+      }
     } catch {}
   }, []);
   const [profile, setProfile] = useState({
