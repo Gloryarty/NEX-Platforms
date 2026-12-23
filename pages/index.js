@@ -67,6 +67,15 @@ export default function Donate() {
   const selectedSpecial = selection.type !== "gold" ? (specialProducts.find((p) => p.id === selection.id) || null) : null;
   const [email, setEmail] = useState("");
   const [account, setAccount] = useState("");
+
+  useEffect(() => {
+    try {
+      const savedEmail = window.localStorage.getItem("sb-donate-email");
+      const savedAccount = window.localStorage.getItem("sb-donate-account");
+      if (savedEmail) setEmail(savedEmail);
+      if (savedAccount) setAccount(savedAccount);
+    } catch {}
+  }, []);
   const [profile, setProfile] = useState({
     state: "idle",
     nickname: "",
@@ -771,7 +780,7 @@ export default function Donate() {
                 type="email"
                 placeholder={t.emailPlaceholder}
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => { const v = e.target.value; setEmail(v); try { window.localStorage.setItem("sb-donate-email", v); } catch {} }}
                 autoComplete="email"
               />
 
@@ -784,7 +793,7 @@ export default function Donate() {
                 type="text"
                 placeholder={t.accountPlaceholder}
                 value={account}
-                onChange={(e) => setAccount(e.target.value)}
+                onChange={(e) => { const v = e.target.value; setAccount(v); try { window.localStorage.setItem("sb-donate-account", v); } catch {} }}
                 autoComplete="off"
                 spellCheck={false}
               />
