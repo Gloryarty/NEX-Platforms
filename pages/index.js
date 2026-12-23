@@ -1,6 +1,6 @@
 import Head from "next/head";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer/Footer";
 import { useLanguage } from "../components/LanguageContext";
@@ -9,7 +9,7 @@ import sbCover from "../res/sb_cover.jpg";
 
 const GAME_URL = "https://t.me/StrikeBlox";
 const SUPPORT_EMAIL = "nexplatforms@gmail.com";
-const LEGAL_NAME = "ИП Нарзуллоев Дмитрий Сергеевич";
+const LEGAL_NAME = "Нарзуллоев Дмитрий Сергеевич";
 const LEGAL_INN = "551405369241";
 
 // AnyPay orders are created by the Supabase function so the secret key never
@@ -34,6 +34,11 @@ export default function Donate() {
   const [selected, setSelected] = useState(bundles[1].id);
   const [email, setEmail] = useState("");
   const [account, setAccount] = useState("");
+  const [profile, setProfile] = useState({
+    state: "idle",
+    nickname: "",
+    accountId: "",
+  });
   const [busy, setBusy] = useState(false);
   const [payError, setPayError] = useState("");
   const [payNote, setPayNote] = useState("");
@@ -76,19 +81,23 @@ export default function Donate() {
       checkoutTitle: "Complete your purchase",
       emailLabel: "Email for the receipt",
       emailPlaceholder: "you@example.com",
-      accountLabel: "In-game nickname or Public ID",
-      accountPlaceholder: "e.g. PRO_PLAYER",
+      accountLabel: "In-game ID",
+      accountPlaceholder: "Enter your in-game ID",
       accountHint:
-        "Gold is credited to this account. You can find the Public ID in your in-game profile.",
+        "Open your profile in the game and copy the ID — Gold is credited to that account.",
+      profileLoading: "Looking up the account…",
+      profileConfirm: "Check that this is your account — the Gold is credited to it.",
+      profileLabel: "Account",
+      errAccountInvalid:
+        "That ID does not look valid. Use the ID shown in your game profile.",
+      errProfilePending: "Wait for the account lookup to finish.",
       payBtn: "Go to payment",
       busyMsg: "Creating a secure payment…",
       errInvalidPack: "This bundle is no longer available — reload the page.",
       errInvalidEmail: "Enter a valid email address.",
-      errAccountRequired: "Enter your nickname or Public ID.",
+      errAccountRequired: "Enter your in-game ID.",
       errAccountNotFound:
-        "Account not found. Check the nickname or Public ID shown in your game profile.",
-      errAccountAmbiguous:
-        "Several accounts match this nickname — use your Public ID instead.",
+        "Account not found. Check the ID shown in your game profile.",
       errAccountBanned: "This account is blocked and cannot receive purchases.",
       errConfig: "Payment is temporarily unavailable — contact support in Telegram.",
       errNetwork: "Could not reach the payment server. Try again in a minute.",
@@ -120,7 +129,7 @@ export default function Donate() {
         {
           icon: "ri-flashlight-line",
           t: "Delivery",
-          d: "Credited to your in-game balance right after the payment is confirmed, usually within one minute. You provide your nickname or Public ID, we top up that exact account.",
+          d: "You enter your in-game ID and confirm the account in the mini profile. Right after the payment is confirmed the Gold lands on that balance, usually within one minute.",
         },
         {
           icon: "ri-tag-line",
@@ -140,7 +149,7 @@ export default function Donate() {
       ],
       sellerTitle: "Seller details",
       sellerRows: [
-        { k: "Seller", v: "Individual entrepreneur, Dmitry Narzulloev" },
+        { k: "Seller", v: "Dmitry Narzulloev (individual seller)" },
         { k: "Tax ID (INN)", v: "551405369241" },
         { k: "Product", v: "Digital currency Gold for the game StrikeBlox" },
         { k: "Delivery", v: "Instant, to the in-game account you specify" },
@@ -154,7 +163,7 @@ export default function Donate() {
       contactTelegramTitle: "Telegram",
       contactTelegramText: "The fastest way to reach support: @StrikeBlox.",
       contactLegalTitle: "Seller details",
-      contactLegalText: "Individual entrepreneur, Dmitry Narzulloev. Tax ID 551405369241.",
+      contactLegalText: "Dmitry Narzulloev, individual seller. Tax ID 551405369241.",
       formTitle: "Feedback form",
       nameLabel: "Your name",
       namePlaceholder: "Alex",
@@ -206,19 +215,23 @@ export default function Donate() {
       checkoutTitle: "Оформление покупки",
       emailLabel: "Email для чека",
       emailPlaceholder: "you@example.com",
-      accountLabel: "Ник или Public ID в игре",
-      accountPlaceholder: "например, PRO_PLAYER",
+      accountLabel: "Игровой ID",
+      accountPlaceholder: "Введите ваш игровой ID",
       accountHint:
-        "Сюда зачислим золото. Public ID видно в профиле внутри игры.",
+        "Откройте профиль в игре и скопируйте ID — золото уйдёт именно на этот аккаунт.",
+      profileLoading: "Ищем аккаунт…",
+      profileConfirm: "Проверьте, что это ваш аккаунт — на него зачислим золото.",
+      profileLabel: "Аккаунт",
+      errAccountInvalid:
+        "ID указан в неверном формате. Возьмите ID из профиля в игре.",
+      errProfilePending: "Дождитесь окончания поиска аккаунта.",
       payBtn: "Перейти к оплате",
       busyMsg: "Создаём защищённую платёжную сессию…",
       errInvalidPack: "Этот пакет больше не доступен — обновите страницу.",
       errInvalidEmail: "Укажите корректный адрес электронной почты.",
-      errAccountRequired: "Укажите ник или Public ID.",
+      errAccountRequired: "Укажите игровой ID.",
       errAccountNotFound:
-        "Аккаунт не найден. Проверьте ник или Public ID из профиля игры.",
-      errAccountAmbiguous:
-        "Несколько аккаунтов подходят под этот ник — укажите Public ID.",
+        "Аккаунт не найден. Проверьте ID из профиля игры.",
       errAccountBanned: "Аккаунт заблокирован и не может получать покупки.",
       errConfig:
         "Оплата временно недоступна — напишите в поддержку в Telegram.",
@@ -250,7 +263,7 @@ export default function Donate() {
         {
           icon: "ri-flashlight-line",
           t: "Как доставляется",
-          d: "Зачисляется на баланс аккаунта сразу после подтверждения оплаты, обычно в течение минуты. Вы указываете ник или Public ID — пополнение уходит именно на этот аккаунт.",
+          d: "Вы указываете игровой ID и подтверждаете аккаунт в мини-профиле. После подтверждения оплаты золото уходит на этот баланс — обычно в течение минуты.",
         },
         {
           icon: "ri-tag-line",
@@ -270,7 +283,7 @@ export default function Donate() {
       ],
       sellerTitle: "Реквизиты продавца",
       sellerRows: [
-        { k: "Продавец", v: "ИП Нарзуллоев Дмитрий Сергеевич" },
+        { k: "Продавец", v: "Нарзуллоев Дмитрий Сергеевич, физическое лицо" },
         { k: "ИНН", v: "551405369241" },
         { k: "Предмет покупки", v: "Цифровая валюта GOLD для игры StrikeBlox" },
         { k: "Доставка", v: "Моментально, на указанный игровой аккаунт" },
@@ -287,7 +300,7 @@ export default function Donate() {
         "Самый быстрый способ связаться с поддержкой: @StrikeBlox.",
       contactLegalTitle: "Реквизиты",
       contactLegalText:
-        "ИП Нарзуллоев Дмитрий Сергеевич. ИНН 551405369241.",
+        "Нарзуллоев Дмитрий Сергеевич, физическое лицо. ИНН 551405369241.",
       formTitle: "Форма обратной связи",
       nameLabel: "Ваше имя",
       namePlaceholder: "Алексей",
@@ -315,14 +328,65 @@ export default function Donate() {
     invalid_pack: t.errInvalidPack,
     invalid_email: t.errInvalidEmail,
     account_required: t.errAccountRequired,
+    account_invalid: t.errAccountInvalid,
     account_not_found: t.errAccountNotFound,
-    account_ambiguous: t.errAccountAmbiguous,
     account_banned: t.errAccountBanned,
     anypay_config_missing: t.errConfig,
     backend_unavailable: t.errConfig,
     too_many_requests: t.errRateLimit,
     create_failed: t.errNetwork,
   };
+
+  // Resolve the entered ID into a mini profile so the buyer can confirm the
+  // account before paying. Debounced, IDs arrive character by character.
+  useEffect(() => {
+    const value = account.trim();
+
+    if (value.length < 3) {
+      setProfile({ state: "idle", nickname: "", accountId: "" });
+      return undefined;
+    }
+    if (!/^[A-Za-z0-9_-]{3,40}$/.test(value)) {
+      setProfile({ state: "invalid", nickname: "", accountId: "" });
+      return undefined;
+    }
+
+    let cancelled = false;
+    setProfile({ state: "loading", nickname: "", accountId: "" });
+
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(
+          `${API_BASE}/payments/anypay/account?accountId=${encodeURIComponent(value)}`
+        );
+        const data = await response.json().catch(() => ({}));
+        if (cancelled) return;
+
+        if (response.ok && data.ok) {
+          setProfile({
+            state: "ok",
+            nickname: String(data.nickname || ""),
+            accountId: String(data.accountId || value),
+          });
+        } else if (response.status === 404) {
+          setProfile({ state: "missing", nickname: "", accountId: "" });
+        } else if (data.error === "account_banned") {
+          setProfile({ state: "banned", nickname: "", accountId: "" });
+        } else if (response.status === 429) {
+          setProfile({ state: "idle", nickname: "", accountId: "" });
+        } else {
+          setProfile({ state: "error", nickname: "", accountId: "" });
+        }
+      } catch {
+        if (!cancelled) setProfile({ state: "error", nickname: "", accountId: "" });
+      }
+    }, 600);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [account]);
 
   const openCheckout = (id) => {
     setSelected(id);
@@ -343,6 +407,18 @@ export default function Donate() {
     }
     if (!account.trim()) {
       setPayError(t.errAccountRequired);
+      return;
+    }
+    if (profile.state !== "ok") {
+      setPayError(
+        profile.state === "missing"
+          ? t.errAccountNotFound
+          : profile.state === "banned"
+            ? t.errAccountBanned
+            : profile.state === "invalid"
+              ? t.errAccountInvalid
+              : t.errProfilePending
+      );
       return;
     }
 
@@ -610,6 +686,46 @@ export default function Donate() {
                 spellCheck={false}
               />
               <span className="checkoutHint">{t.accountHint}</span>
+
+              {profile.state === "loading" && (
+                <div className="profileMini is-loading">
+                  <i className="ri-loader-4-line"></i>
+                  <span>{t.profileLoading}</span>
+                </div>
+              )}
+
+              {profile.state === "ok" && (
+                <>
+                  <div className="profileMini is-ok">
+                    <span className="profileAvatar">
+                      {(profile.nickname || "?").slice(0, 1).toUpperCase()}
+                    </span>
+                    <span className="profileText">
+                      <span className="profileNick">
+                        {profile.nickname || "—"}
+                      </span>
+                      <span className="profileId">
+                        {t.profileLabel}: {profile.accountId}
+                      </span>
+                    </span>
+                    <i className="ri-checkbox-circle-line"></i>
+                  </div>
+                  <span className="checkoutHint">{t.profileConfirm}</span>
+                </>
+              )}
+
+              {profile.state === "missing" && (
+                <div className="checkoutError">{t.errAccountNotFound}</div>
+              )}
+              {profile.state === "banned" && (
+                <div className="checkoutError">{t.errAccountBanned}</div>
+              )}
+              {profile.state === "invalid" && (
+                <div className="checkoutError">{t.errAccountInvalid}</div>
+              )}
+              {profile.state === "error" && (
+                <div className="checkoutError">{t.errNetwork}</div>
+              )}
 
               <button className="payBtn" onClick={pay} disabled={busy}>
                 {busy ? t.busyMsg : t.payBtn}
