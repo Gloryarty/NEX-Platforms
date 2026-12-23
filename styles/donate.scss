@@ -1337,3 +1337,75 @@
         }
     }
 }
+
+
+/* --- Special products (case / music kit) --- */
+.specialSection .sectionLabel { margin-bottom: 6px; }
+.specialGrid {
+  grid-template-columns: repeat(2, minmax(0, 420px));
+  justify-content: center;
+}
+.specialCard {
+  overflow: hidden;
+  border-width: 1px;
+}
+.specialArt {
+  height: 260px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,0.08), rgba(0,0,0,0.0) 70%);
+}
+.specialArt img {
+  filter: drop-shadow(0 10px 28px rgba(0,0,0,0.55));
+}
+.specialName {
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+}
+.specialBadge {
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  font-size: 12px;
+  padding: 8px 14px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+.specialBadge.badgeGold {
+  background: linear-gradient(135deg, #f7d774 0%, #d4a017 45%, #f3c84a 100%);
+  color: #2a1a00;
+  box-shadow: 0 0 0 1px rgba(255, 220, 120, 0.55), 0 6px 18px rgba(212, 160, 23, 0.35);
+}
+.specialBadge.badgeBlue {
+  background: linear-gradient(135deg, #6fd3ff 0%, #2b7bff 45%, #58b6ff 100%);
+  color: #041a33;
+  box-shadow: 0 0 0 1px rgba(120, 200, 255, 0.55), 0 6px 18px rgba(43, 123, 255, 0.35);
+}
+.specialCard.specialGold {
+  border-color: rgba(212, 160, 23, 0.55);
+  box-shadow: 0 0 0 1px rgba(212, 160, 23, 0.18), 0 18px 40px rgba(0,0,0,0.35);
+}
+.specialCard.specialGold::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #a06a00, #f7d774, #d4a017, #f7d774, #a06a00);
+}
+.specialCard.specialBlue {
+  border-color: rgba(70, 150, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(70, 150, 255, 0.18), 0 18px 40px rgba(0,0,0,0.35);
+}
+.specialCard.specialBlue::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1a4fbf, #7fd8ff, #2b7bff, #7fd8ff, #1a4fbf);
+}
+.specialCard.selected.specialGold { box-shadow: 0 0 0 2px rgba(247, 215, 116, 0.7), 0 18px 40px rgba(0,0,0,0.35); }
+.specialCard.selected.specialBlue { box-shadow: 0 0 0 2px rgba(120, 200, 255, 0.75), 0 18px 40px rgba(0,0,0,0.35); }
+
+@media (max-width: 700px) {
+  .specialGrid { grid-template-columns: 1fr; }
+  .specialArt { height: 220px; }
+  .specialName { font-size: 24px; }
+}

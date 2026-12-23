@@ -20,6 +20,7 @@ export default function PaymentResult({ kind }) {
   const [state, setState] = useState("checking");
   const [status, setStatus] = useState("");
   const [goldAmount, setGoldAmount] = useState(0);
+  const [productName, setProductName] = useState("");
   const [granted, setGranted] = useState(false);
 
   const copy = {
@@ -82,6 +83,7 @@ export default function PaymentResult({ kind }) {
       if (data) {
         setStatus(String(data.status || ""));
         setGoldAmount(Number(data.goldAmount) || 0);
+        setProductName(String(data.productName || ""));
         setGranted(Boolean(data.granted));
       }
     };

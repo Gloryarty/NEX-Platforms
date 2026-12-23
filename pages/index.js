@@ -6,6 +6,8 @@ import Footer from "../components/Footer/Footer";
 import { useLanguage } from "../components/LanguageContext";
 import goldPack from "../res/gold_pack.jpg";
 import sbCover from "../res/sb_cover.jpg";
+import egyptCaseImg from "../res/egypt_case.png";
+import teslaKitImg from "../res/tesla_music_kit.png";
 
 const GAME_URL = "https://t.me/StrikeBlox";
 const SUPPORT_EMAIL = "nexplatforms@gmail.com";
@@ -27,11 +29,42 @@ const bundles = [
   { id: "g75", gold: 75, price: "80", badge: null },
 ];
 
+const specialProducts = [
+  {
+    id: "Egypt_Case",
+    kind: "case",
+    name: "Egypt Case",
+    nameRu: "???? Egypt",
+    price: 1900,
+    priceText: "1 900",
+    image: egyptCaseImg,
+    banner: "GOLD",
+    bannerColor: "gold",
+    note: "Case",
+    noteRu: "????",
+  },
+  {
+    id: "MusicKit_Tesla",
+    kind: "musickit",
+    name: "Music Kit \"Tesla\"",
+    nameRu: "Music Kit \"Tesla\"",
+    price: 199,
+    priceText: "199",
+    image: teslaKitImg,
+    banner: "RARE",
+    bannerColor: "blue",
+    note: "Music Kit",
+    noteRu: "Music Kit",
+  },
+];
+
 const priceNum = (p) => parseInt(p.replace(/\s/g, ""), 10);
 
 export default function Donate() {
   const { language } = useLanguage();
-  const [selected, setSelected] = useState(bundles[1].id);
+  const [selection, setSelection] = useState({ type: "gold", id: bundles[1].id });
+  const selectedBundle = selection.type === "gold" ? (bundles.find((b) => b.id === selection.id) || bundles[1]) : null;
+  const selectedSpecial = selection.type !== "gold" ? (specialProducts.find((p) => p.id === selection.id) || null) : null;
   const [email, setEmail] = useState("");
   const [account, setAccount] = useState("");
   const [profile, setProfile] = useState({
@@ -326,6 +359,7 @@ export default function Donate() {
 
   const payErrors = {
     invalid_pack: t.errInvalidPack,
+    invalid_product: t.errInvalidPack,
     invalid_email: t.errInvalidEmail,
     account_required: t.errAccountRequired,
     account_invalid: t.errAccountInvalid,
@@ -389,7 +423,14 @@ export default function Donate() {
   }, [account]);
 
   const openCheckout = (id) => {
-    setSelected(id);
+    setSelection({ type: "gold", id });
+    setPayError("");
+    setPayNote("");
+    document.getElementById("checkout")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const openProductCheckout = (product) => {
+    setSelection({ type: product.kind, id: product.id });
     setPayError("");
     setPayNote("");
     document.getElementById("checkout")?.scrollIntoView({ behavior: "smooth" });
@@ -439,7 +480,9 @@ export default function Donate() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          packId: selected,
+          ...(selection.type === "gold"
+            ? { packId: selection.id }
+            : { productId: selection.id }),
           email: trimmedEmail,
           account: account.trim(),
           lang: language,
@@ -570,7 +613,7 @@ export default function Donate() {
                   key={b.id}
                   className={
                     "bundleCard" +
-                    (selected === b.id ? " selected" : "") +
+                    (selection.type === "gold" && selection.id === b.id ? " selected" : "") +
                     (b.badge === "BEST VALUE" ? " featured" : "")
                   }
                 >
@@ -605,6 +648,49 @@ export default function Donate() {
                       </div>
                     </div>
                     <button className="buyBtn" onClick={() => openCheckout(b.id)}>
+                      <span>{t.buy}</span>
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="bundleSection specialSection" id="items">
+            <span className="sectionLabel">{language === "ru" ? "?????? ??????" : "Special items"}</span>
+            <h2>{language === "ru" ? "????? ? ??????" : "Cases & Kits"}</h2>
+            <div className="bundleGrid specialGrid">
+              {specialProducts.map((p) => (
+                <article
+                  key={p.id}
+                  className={
+                    "bundleCard specialCard " +
+                    (p.bannerColor === "gold" ? "specialGold " : "specialBlue ") +
+                    (selection.type === p.kind && selection.id === p.id ? "selected" : "")
+                  }
+                >
+                  <div className="bundleArt specialArt" aria-hidden="true">
+                    <Image src={p.image} alt={p.name} fill sizes="(max-width: 640px) 60vw, 260px" style={{ objectFit: "contain", padding: "10px" }} />
+                  </div>
+                  <span className={"bundleBadge specialBadge " + (p.bannerColor === "gold" ? "badgeGold" : "badgeBlue")}>
+                    {p.bannerColor === "gold" ? (language === "ru" ? "???????" : "GOLD") : (language === "ru" ? "??????" : "RARE")}
+                  </span>
+                  <div className="bundleBody">
+                    <div className="bundleGold">
+                      <span className="goldAmount specialName">{language === "ru" ? p.nameRu : p.name}</span>
+                      <span className="goldLabel">{language === "ru" ? p.noteRu : p.note}</span>
+                    </div>
+                    <div className="bundleMeta">
+                      <div className="bundlePrice">
+                        {p.priceText} <span>{t.rub}</span>
+                      </div>
+                      <div className="bundlePer">
+                        {p.kind === "case"
+                          ? (language === "ru" ? "?????????? ?????? ? ????" : "Instant in-game delivery")
+                          : (language === "ru" ? "??????????? ????? � ?????????" : "Music kit � instant delivery")}
+                      </div>
+                    </div>
+                    <button className="buyBtn" onClick={() => openProductCheckout(p)}>
                       <span>{t.buy}</span>
                     </button>
                   </div>
@@ -655,18 +741,26 @@ export default function Donate() {
           <section className="checkoutSection" id="checkout">
             <div className="checkoutCard">
               <div className="checkoutArt" aria-hidden="true">
-                <Image src={goldPack} alt="" fill sizes="160px" />
+                <Image
+                  src={selectedSpecial ? selectedSpecial.image : goldPack}
+                  alt=""
+                  fill
+                  sizes="160px"
+                  style={selectedSpecial ? { objectFit: "contain", padding: "8px" } : undefined}
+                />
               </div>
               <h2>{t.checkoutTitle}</h2>
               <div className="checkoutBundle">
-                {bundles
-                  .filter((b) => b.id === selected)
-                  .map((b) => (
-                    <span key={b.id}>
-                      {b.gold.toLocaleString("en-US")} GOLD — {b.price} {t.rub}
-                    </span>
-                  ))}
-              </div>
+                {selectedBundle && (
+                  <span key={selectedBundle.id}>
+                    {selectedBundle.gold.toLocaleString("en-US")} GOLD � {selectedBundle.price} {t.rub}
+                  </span>
+                )}
+                {selectedSpecial && (
+                  <span key={selectedSpecial.id}>
+                    {language === "ru" ? selectedSpecial.nameRu : selectedSpecial.name} � {selectedSpecial.priceText} {t.rub}
+                  </span>
+                )}              </div>
 
               <label className="checkoutLabel" htmlFor="donate-email">
                 {t.emailLabel}
