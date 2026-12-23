@@ -405,8 +405,15 @@ export default function Donate() {
       setPayError(t.errInvalidEmail);
       return;
     }
-    if (!account.trim()) {
+    const trimmedAccount = account.trim();
+    if (!trimmedAccount) {
       setPayError(t.errAccountRequired);
+      return;
+    }
+    // The lookup only starts at 3+ characters, so validate the format locally
+    // first — otherwise a short input reports "lookup not finished" forever.
+    if (!/^[A-Za-z0-9_-]{3,40}$/.test(trimmedAccount)) {
+      setPayError(t.errAccountInvalid);
       return;
     }
     if (profile.state !== "ok") {
@@ -415,8 +422,8 @@ export default function Donate() {
           ? t.errAccountNotFound
           : profile.state === "banned"
             ? t.errAccountBanned
-            : profile.state === "invalid"
-              ? t.errAccountInvalid
+            : profile.state === "error"
+              ? t.errNetwork
               : t.errProfilePending
       );
       return;
