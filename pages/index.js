@@ -56,6 +56,7 @@ const specialProducts = [
     bannerColor: "blue",
     note: "Music Kit",
     noteRu: "Music Kit",
+    preview: "/tesla_main_menu.mp3",
   },
 ];
 
@@ -112,6 +113,7 @@ export default function Donate() {
   const [formError, setFormError] = useState("");
   const [formSent, setFormSent] = useState(false);
   const [pageLoading, setPageLoading] = useState(true);
+  const [previewTrack, setPreviewTrack] = useState(null);
 
   useEffect(() => {
     const t = setTimeout(() => setPageLoading(false), 1800);
@@ -609,6 +611,17 @@ export default function Donate() {
           <div className="pageLoaderBar"><span /></div>
         </div>
       </div>
+      {previewTrack && (
+        <div className="previewPlayer" role="dialog" aria-label={previewTrack.title}>
+          <div className="previewPlayerHead">
+            <span className="previewPlayerTitle">{previewTrack.title}</span>
+            <button type="button" className="previewPlayerClose" aria-label="Close" onClick={() => setPreviewTrack(null)}>
+              <i className="ri-close-line"></i>
+            </button>
+          </div>
+          <audio key={previewTrack.src} src={previewTrack.src} autoPlay controls className="previewAudio" />
+        </div>
+      )}
       <main className="donatePage">
         <div className="mainWrapper donateWrapper">
           <header className="donateHero">
@@ -733,6 +746,18 @@ export default function Donate() {
                           : (language === "ru" ? "Музыкальный набор · мгновенно" : "Music kit · instant delivery")}
                       </div>
                     </div>
+                    {p.preview && (
+                      <button
+                        type="button"
+                        className="listenBtn"
+                        onClick={() => setPreviewTrack(previewTrack?.src === p.preview ? null : { src: p.preview, title: language === "ru" ? p.nameRu : p.name })}
+                      >
+                        <i className={previewTrack?.src === p.preview ? "ri-stop-circle-line" : "ri-play-circle-line"}></i>
+                        {previewTrack?.src === p.preview
+                          ? (language === "ru" ? "Остановить" : "Stop")
+                          : (language === "ru" ? "Послушать" : "Listen")}
+                      </button>
+                    )}
                     <button className="buyBtn" onClick={() => openProductCheckout(p)}>
                       <span>{t.buy}</span>
                     </button>
