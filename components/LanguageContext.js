@@ -1,12 +1,12 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const LanguageContext = createContext({
-  language: "en",
+  language: "ru",
   setLanguage: () => {},
 });
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState("en");
+  const [language, setLanguage] = useState("ru");
 
   useEffect(() => {
     if (typeof window === "undefined") {

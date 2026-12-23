@@ -13,7 +13,9 @@ export default function Nav() {
     en: {
       links: [
         { title: "Bundles", id: "bundles" },
+        { title: "Product", id: "product" },
         { title: "Payment", id: "checkout" },
+        { title: "Contacts", id: "contacts" },
       ],
       brand: "StrikeBlox",
       playNow: "Play Now",
@@ -21,7 +23,9 @@ export default function Nav() {
     ru: {
       links: [
         { title: "Пакеты", id: "bundles" },
+        { title: "О товаре", id: "product" },
         { title: "Оплата", id: "checkout" },
+        { title: "Контакты", id: "contacts" },
       ],
       brand: "StrikeBlox",
       playNow: "Играть",

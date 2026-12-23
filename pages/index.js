@@ -8,6 +8,15 @@ import goldPack from "../res/gold_pack.jpg";
 import sbCover from "../res/sb_cover.jpg";
 
 const GAME_URL = "https://t.me/StrikeBlox";
+const SUPPORT_EMAIL = "nexplatforms@gmail.com";
+const LEGAL_NAME = "ИП Нарзуллоев Дмитрий Сергеевич";
+const LEGAL_INN = "551405369241";
+
+// AnyPay orders are created by the Supabase function so the secret key never
+// reaches the browser. The static site only posts the signed form to AnyPay.
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_BASE ||
+  "https://jrsajlcpsaknmczrxzsx.supabase.co/functions/v1/api";
 
 const bundles = [
   { id: "g5200", gold: 5200, price: "2 490", badge: "BEST VALUE" },
@@ -24,7 +33,16 @@ export default function Donate() {
   const { language } = useLanguage();
   const [selected, setSelected] = useState(bundles[1].id);
   const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
+  const [account, setAccount] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [payError, setPayError] = useState("");
+  const [payNote, setPayNote] = useState("");
+
+  const [cName, setCName] = useState("");
+  const [cEmail, setCEmail] = useState("");
+  const [cMessage, setCMessage] = useState("");
+  const [formError, setFormError] = useState("");
+  const [formSent, setFormSent] = useState(false);
 
   const copy = {
     en: {
@@ -58,13 +76,27 @@ export default function Donate() {
       checkoutTitle: "Complete your purchase",
       emailLabel: "Email for the receipt",
       emailPlaceholder: "you@example.com",
-      payBtn: "Pay with AnyPay",
-      sentMsg:
-        "Thank you! The secure payment page will open shortly. Use the button again if nothing happens.",
-      methodsTitle: "Payment methods",
-      methods: "Visa, Mastercard, MIR, SBP, e-wallets, crypto",
+      accountLabel: "In-game nickname or Public ID",
+      accountPlaceholder: "e.g. PRO_PLAYER",
+      accountHint:
+        "Gold is credited to this account. You can find the Public ID in your in-game profile.",
+      payBtn: "Go to payment",
+      busyMsg: "Creating a secure payment…",
+      errInvalidPack: "This bundle is no longer available — reload the page.",
+      errInvalidEmail: "Enter a valid email address.",
+      errAccountRequired: "Enter your nickname or Public ID.",
+      errAccountNotFound:
+        "Account not found. Check the nickname or Public ID shown in your game profile.",
+      errAccountAmbiguous:
+        "Several accounts match this nickname — use your Public ID instead.",
+      errAccountBanned: "This account is blocked and cannot receive purchases.",
+      errConfig: "Payment is temporarily unavailable — contact support in Telegram.",
+      errNetwork: "Could not reach the payment server. Try again in a minute.",
+      errRateLimit: "Too many attempts. Wait a minute and try again.",
       secureNote:
         "Payments are processed by AnyPay, a certified payment aggregator. We never see or store your card details.",
+      methodsTitle: "Payment methods",
+      methods: "Visa, Mastercard, MIR, SBP, e-wallets, crypto",
       refundTitle: "Refund policy",
       refundText:
         "If Gold was not credited, contact support within 14 days and we will either deliver the Gold or refund the full amount.",
@@ -72,8 +104,75 @@ export default function Donate() {
       supportText:
         "Questions about a payment? Reach us in Telegram — we answer daily.",
       openSupport: "Open support",
+      productLabel: "About the product",
+      productTitle: "What you are buying",
+      productCards: [
+        {
+          icon: "ri-money-dollar-circle-line",
+          t: "Gold in-game currency",
+          d: "Gold is the internal currency of StrikeBlox. It exists only inside the game, cannot be withdrawn or exchanged for money, and never expires.",
+        },
+        {
+          icon: "ri-brush-line",
+          t: "What it unlocks",
+          d: "Weapon and glove skins, knives, cases, the seasonal Battle Pass and extra inventory slots. Everything is cosmetic — nothing affects gameplay.",
+        },
+        {
+          icon: "ri-flashlight-line",
+          t: "Delivery",
+          d: "Credited to your in-game balance right after the payment is confirmed, usually within one minute. You provide your nickname or Public ID, we top up that exact account.",
+        },
+        {
+          icon: "ri-tag-line",
+          t: "Price",
+          d: "From 80 RUB for 75 Gold up to 2 490 RUB for 5 200 Gold — about 479 RUB per 1 000 Gold on the biggest pack. Bigger packs are always cheaper per unit.",
+        },
+        {
+          icon: "ri-bank-card-line",
+          t: "Payment and receipt",
+          d: "Payment runs through the AnyPay aggregator: Visa, Mastercard, MIR, SBP, e-wallets and crypto. A receipt is sent to the email you enter at checkout.",
+        },
+        {
+          icon: "ri-refund-2-line",
+          t: "Refunds",
+          d: "If Gold was not credited, contact support within 14 days and we either deliver the Gold or refund the full amount.",
+        },
+      ],
+      sellerTitle: "Seller details",
+      sellerRows: [
+        { k: "Seller", v: "Individual entrepreneur, Dmitry Narzulloev" },
+        { k: "Tax ID (INN)", v: "551405369241" },
+        { k: "Product", v: "Digital currency Gold for the game StrikeBlox" },
+        { k: "Delivery", v: "Instant, to the in-game account you specify" },
+        { k: "Payment provider", v: "AnyPay payment aggregator (anypay.io)" },
+        { k: "Support", v: "nexplatforms@gmail.com · @StrikeBlox" },
+      ],
+      contactsLabel: "Contacts",
+      contactsTitle: "Get in touch",
+      contactEmailTitle: "Email",
+      contactEmailText: "Payments, refunds and account issues — we reply daily.",
+      contactTelegramTitle: "Telegram",
+      contactTelegramText: "The fastest way to reach support: @StrikeBlox.",
+      contactLegalTitle: "Seller details",
+      contactLegalText: "Individual entrepreneur, Dmitry Narzulloev. Tax ID 551405369241.",
+      formTitle: "Feedback form",
+      nameLabel: "Your name",
+      namePlaceholder: "Alex",
+      msgLabel: "Message",
+      msgPlaceholder: "Describe your question — order number helps a lot.",
+      sendBtn: "Write to us",
+      formNote:
+        "Your mail client opens with the message already filled in — just press Send.",
+      formSent:
+        "Your mail client should have opened. If nothing happened, write to us directly at nexplatforms@gmail.com.",
+      errName: "Enter your name.",
+      errMessage: "Write at least a few words.",
+      openEmail: "Open email",
+      openTelegram: "Open Telegram",
       navPackages: "Bundles",
+      navProduct: "Product",
       navPayment: "Payment",
+      navContacts: "Contacts",
       playNow: "Play Now",
     },
     ru: {
@@ -107,35 +206,225 @@ export default function Donate() {
       checkoutTitle: "Оформление покупки",
       emailLabel: "Email для чека",
       emailPlaceholder: "you@example.com",
-      payBtn: "Оплатить через AnyPay",
-      sentMsg:
-        "Спасибо! Защищённая страница оплаты откроется через мгновение. Если не открылась — нажмите кнопку ещё раз.",
-      methodsTitle: "Способы оплаты",
-      methods: "Visa, Mastercard, МИР, СБП, электронные кошельки, криптовалюта",
+      accountLabel: "Ник или Public ID в игре",
+      accountPlaceholder: "например, PRO_PLAYER",
+      accountHint:
+        "Сюда зачислим золото. Public ID видно в профиле внутри игры.",
+      payBtn: "Перейти к оплате",
+      busyMsg: "Создаём защищённую платёжную сессию…",
+      errInvalidPack: "Этот пакет больше не доступен — обновите страницу.",
+      errInvalidEmail: "Укажите корректный адрес электронной почты.",
+      errAccountRequired: "Укажите ник или Public ID.",
+      errAccountNotFound:
+        "Аккаунт не найден. Проверьте ник или Public ID из профиля игры.",
+      errAccountAmbiguous:
+        "Несколько аккаунтов подходят под этот ник — укажите Public ID.",
+      errAccountBanned: "Аккаунт заблокирован и не может получать покупки.",
+      errConfig:
+        "Оплата временно недоступна — напишите в поддержку в Telegram.",
+      errNetwork: "Не удалось связаться с платёжным сервером. Попробуйте позже.",
+      errRateLimit: "Слишком много попыток. Подождите минуту.",
       secureNote:
         "Платежи обрабатывает сертифицированный платёжный агрегатор AnyPay. Данные вашей карты мы не видим и не храним.",
+      methodsTitle: "Способы оплаты",
+      methods: "Visa, Mastercard, МИР, СБП, электронные кошельки, криптовалюта",
       refundTitle: "Возврат средств",
       refundText:
         "Если золото не зачислилось — напишите в поддержку в течение 14 дней: мы доначислим золото или вернём деньги полностью.",
       supportTitle: "Поддержка",
       supportText: "Вопросы по оплате? Напишите в Telegram — отвечаем ежедневно.",
       openSupport: "Открыть поддержку",
+      productLabel: "О товаре",
+      productTitle: "Что вы покупаете",
+      productCards: [
+        {
+          icon: "ri-money-dollar-circle-line",
+          t: "Внутренняя валюта игры",
+          d: "GOLD — валюта игры StrikeBlox. Она существует только внутри игры, не выводится и не обменивается на деньги, у неё нет срока действия.",
+        },
+        {
+          icon: "ri-brush-line",
+          t: "На что тратится",
+          d: "Скины на оружие и перчатки, ножи, кейсы, Боевой пропуск и дополнительные слоты инвентаря. Всё косметическое — на геймплей покупки не влияют.",
+        },
+        {
+          icon: "ri-flashlight-line",
+          t: "Как доставляется",
+          d: "Зачисляется на баланс аккаунта сразу после подтверждения оплаты, обычно в течение минуты. Вы указываете ник или Public ID — пополнение уходит именно на этот аккаунт.",
+        },
+        {
+          icon: "ri-tag-line",
+          t: "Цена",
+          d: "От 80 ₽ за 75 GOLD до 2 490 ₽ за 5 200 GOLD — около 479 ₽ за 1 000 GOLD на крупном пакете. Чем больше пакет, тем выгоднее курс.",
+        },
+        {
+          icon: "ri-bank-card-line",
+          t: "Оплата и чек",
+          d: "Оплата проходит через агрегатор AnyPay: Visa, Mastercard, МИР, СБП, электронные кошельки и криптовалюта. Чек приходит на email, указанный при оформлении.",
+        },
+        {
+          icon: "ri-refund-2-line",
+          t: "Возврат средств",
+          d: "Если золото не зачислилось — напишите в поддержку в течение 14 дней: мы доначислим золото или вернём деньги полностью.",
+        },
+      ],
+      sellerTitle: "Реквизиты продавца",
+      sellerRows: [
+        { k: "Продавец", v: "ИП Нарзуллоев Дмитрий Сергеевич" },
+        { k: "ИНН", v: "551405369241" },
+        { k: "Предмет покупки", v: "Цифровая валюта GOLD для игры StrikeBlox" },
+        { k: "Доставка", v: "Моментально, на указанный игровой аккаунт" },
+        { k: "Платёжный агрегатор", v: "AnyPay (anypay.io)" },
+        { k: "Поддержка", v: "nexplatforms@gmail.com · @StrikeBlox" },
+      ],
+      contactsLabel: "Контакты",
+      contactsTitle: "Связаться с нами",
+      contactEmailTitle: "Почта",
+      contactEmailText:
+        "Вопросы по оплате, возвратам и аккаунту — отвечаем ежедневно.",
+      contactTelegramTitle: "Telegram",
+      contactTelegramText:
+        "Самый быстрый способ связаться с поддержкой: @StrikeBlox.",
+      contactLegalTitle: "Реквизиты",
+      contactLegalText:
+        "ИП Нарзуллоев Дмитрий Сергеевич. ИНН 551405369241.",
+      formTitle: "Форма обратной связи",
+      nameLabel: "Ваше имя",
+      namePlaceholder: "Алексей",
+      msgLabel: "Сообщение",
+      msgPlaceholder: "Опишите вопрос — номер заказа очень помогает.",
+      sendBtn: "Написать нам",
+      formNote:
+        "Откроется ваш почтовый клиент с уже заполненным письмом — останется нажать «Отправить».",
+      formSent:
+        "Почтовый клиент должен был открыться. Если этого не произошло — напишите нам напрямую на nexplatforms@gmail.com.",
+      errName: "Укажите имя.",
+      errMessage: "Напишите хотя бы несколько слов.",
+      openEmail: "Открыть почту",
+      openTelegram: "Открыть Telegram",
       navPackages: "Пакеты",
+      navProduct: "О товаре",
       navPayment: "Оплата",
+      navContacts: "Контакты",
       playNow: "Играть",
     },
   };
   const t = copy[language];
 
+  const payErrors = {
+    invalid_pack: t.errInvalidPack,
+    invalid_email: t.errInvalidEmail,
+    account_required: t.errAccountRequired,
+    account_not_found: t.errAccountNotFound,
+    account_ambiguous: t.errAccountAmbiguous,
+    account_banned: t.errAccountBanned,
+    anypay_config_missing: t.errConfig,
+    backend_unavailable: t.errConfig,
+    too_many_requests: t.errRateLimit,
+    create_failed: t.errNetwork,
+  };
+
   const openCheckout = (id) => {
     setSelected(id);
-    setSent(false);
+    setPayError("");
+    setPayNote("");
     document.getElementById("checkout")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const pay = () => {
-    setSent(true);
-    window.location.href = GAME_URL;
+  const pay = async () => {
+    if (busy) return;
+    setPayError("");
+    setPayNote("");
+
+    const trimmedEmail = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail)) {
+      setPayError(t.errInvalidEmail);
+      return;
+    }
+    if (!account.trim()) {
+      setPayError(t.errAccountRequired);
+      return;
+    }
+
+    setBusy(true);
+    setPayNote(t.busyMsg);
+
+    try {
+      const response = await fetch(`${API_BASE}/payments/anypay/create`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          packId: selected,
+          email: trimmedEmail,
+          account: account.trim(),
+          lang: language,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.ok || !data.action || !data.fields) {
+        setBusy(false);
+        setPayNote("");
+        setPayError(payErrors[data.error] || t.errNetwork);
+        return;
+      }
+
+      // Static site: post the server-signed fields straight to AnyPay.
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = data.action;
+      form.acceptCharset = "utf-8";
+      form.target = "_self";
+
+      Object.entries(data.fields).forEach(([name, value]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = String(value ?? "");
+        form.appendChild(input);
+      });
+
+      document.body.appendChild(form);
+      form.submit();
+    } catch {
+      setBusy(false);
+      setPayNote("");
+      setPayError(t.errNetwork);
+    }
+  };
+
+  const submitContact = (event) => {
+    event.preventDefault();
+    setFormError("");
+    setFormSent(false);
+
+    if (!cName.trim()) {
+      setFormError(t.errName);
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cEmail.trim())) {
+      setFormError(t.errInvalidEmail);
+      return;
+    }
+    if (cMessage.trim().length < 5) {
+      setFormError(t.errMessage);
+      return;
+    }
+
+    const subject = `StrikeBlox — ${cName.trim()}`;
+    const body = [
+      cMessage.trim(),
+      "",
+      "---",
+      `Имя: ${cName.trim()}`,
+      `Email: ${cEmail.trim()}`,
+    ].join("\n");
+
+    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    setFormSent(true);
   };
 
   const artScale = (gold) => 0.82 + (gold / 5200) * 0.45;
@@ -165,7 +454,7 @@ export default function Donate() {
                   className="csBtn csBtnGold"
                   onClick={() => openCheckout(bundles[0].id)}
                 >
-                  {t.heroBuy || t.buy}
+                  {t.buy}
                 </button>
                 <button
                   type="button"
@@ -252,6 +541,32 @@ export default function Donate() {
             </div>
           </section>
 
+          <section className="productSection" id="product">
+            <span className="sectionLabel">{t.productLabel}</span>
+            <h2>{t.productTitle}</h2>
+            <div className="productGrid">
+              {t.productCards.map((c) => (
+                <article key={c.t} className="productCard">
+                  <i className={c.icon}></i>
+                  <h3>{c.t}</h3>
+                  <p>{c.d}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="sellerBox">
+              <h3>{t.sellerTitle}</h3>
+              <dl>
+                {t.sellerRows.map((row) => (
+                  <div key={row.k} className="sellerRow">
+                    <dt>{row.k}</dt>
+                    <dd>{row.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+
           <section className="checkoutSection" id="checkout">
             <div className="checkoutCard">
               <div className="checkoutArt" aria-hidden="true">
@@ -267,6 +582,7 @@ export default function Donate() {
                     </span>
                   ))}
               </div>
+
               <label className="checkoutLabel" htmlFor="donate-email">
                 {t.emailLabel}
               </label>
@@ -277,11 +593,31 @@ export default function Donate() {
                 placeholder={t.emailPlaceholder}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
               />
-              <button className="payBtn" onClick={pay}>
-                {t.payBtn}
+
+              <label className="checkoutLabel" htmlFor="donate-account">
+                {t.accountLabel}
+              </label>
+              <input
+                id="donate-account"
+                className="checkoutInput"
+                type="text"
+                placeholder={t.accountPlaceholder}
+                value={account}
+                onChange={(e) => setAccount(e.target.value)}
+                autoComplete="off"
+                spellCheck={false}
+              />
+              <span className="checkoutHint">{t.accountHint}</span>
+
+              <button className="payBtn" onClick={pay} disabled={busy}>
+                {busy ? t.busyMsg : t.payBtn}
               </button>
-              {sent && <div className="checkoutSent">{t.sentMsg}</div>}
+              {payError && <div className="checkoutError">{payError}</div>}
+              {!payError && payNote && (
+                <div className="checkoutSent">{payNote}</div>
+              )}
               <p className="checkoutSecure">
                 <i className="ri-shield-check-line"></i> {t.secureNote}
               </p>
@@ -310,6 +646,109 @@ export default function Donate() {
                 {t.openSupport}
               </button>
             </article>
+          </section>
+
+          <section className="contactsSection" id="contacts">
+            <span className="sectionLabel">{t.contactsLabel}</span>
+            <h2>{t.contactsTitle}</h2>
+
+            <div className="contactsLayout">
+              <div className="contactsCards">
+                <article className="contactCard">
+                  <i className="ri-mail-line"></i>
+                  <h3>{t.contactEmailTitle}</h3>
+                  <p>{t.contactEmailText}</p>
+                  <a className="contactValue" href={`mailto:${SUPPORT_EMAIL}`}>
+                    {SUPPORT_EMAIL}
+                  </a>
+                  <button
+                    className="supportBtn"
+                    onClick={() => (window.location.href = `mailto:${SUPPORT_EMAIL}`)}
+                  >
+                    {t.openEmail}
+                  </button>
+                </article>
+
+                <article className="contactCard">
+                  <i className="ri-telegram-line"></i>
+                  <h3>{t.contactTelegramTitle}</h3>
+                  <p>{t.contactTelegramText}</p>
+                  <a
+                    className="contactValue"
+                    href={GAME_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    @StrikeBlox
+                  </a>
+                  <button
+                    className="supportBtn"
+                    onClick={() => (window.location.href = GAME_URL)}
+                  >
+                    {t.openTelegram}
+                  </button>
+                </article>
+
+                <article className="contactCard">
+                  <i className="ri-store-2-line"></i>
+                  <h3>{t.contactLegalTitle}</h3>
+                  <p>{t.contactLegalText}</p>
+                  <span className="contactValue">
+                    {LEGAL_NAME} · ИНН {LEGAL_INN}
+                  </span>
+                </article>
+              </div>
+
+              <form className="contactForm" onSubmit={submitContact} noValidate>
+                <h3>{t.formTitle}</h3>
+
+                <label className="checkoutLabel" htmlFor="contact-name">
+                  {t.nameLabel}
+                </label>
+                <input
+                  id="contact-name"
+                  className="checkoutInput"
+                  type="text"
+                  placeholder={t.namePlaceholder}
+                  value={cName}
+                  onChange={(e) => setCName(e.target.value)}
+                  autoComplete="name"
+                />
+
+                <label className="checkoutLabel" htmlFor="contact-email">
+                  {t.emailLabel}
+                </label>
+                <input
+                  id="contact-email"
+                  className="checkoutInput"
+                  type="email"
+                  placeholder={t.emailPlaceholder}
+                  value={cEmail}
+                  onChange={(e) => setCEmail(e.target.value)}
+                  autoComplete="email"
+                />
+
+                <label className="checkoutLabel" htmlFor="contact-message">
+                  {t.msgLabel}
+                </label>
+                <textarea
+                  id="contact-message"
+                  className="checkoutInput checkoutTextarea"
+                  placeholder={t.msgPlaceholder}
+                  value={cMessage}
+                  onChange={(e) => setCMessage(e.target.value)}
+                  rows={5}
+                />
+
+                <button className="payBtn" type="submit">
+                  {t.sendBtn}
+                </button>
+
+                {formError && <div className="checkoutError">{formError}</div>}
+                {formSent && <div className="checkoutSent">{t.formSent}</div>}
+                <p className="checkoutSecure">{t.formNote}</p>
+              </form>
+            </div>
           </section>
 
           <Footer />
