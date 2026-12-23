@@ -13,7 +13,7 @@ export function LanguageProvider({ children }) {
       return;
     }
 
-    const savedLanguage = window.localStorage.getItem("nex-language");
+    const savedLanguage = window.localStorage.getItem("sb-language");
 
     if (savedLanguage === "ru" || savedLanguage === "en") {
       setLanguage(savedLanguage);
@@ -25,7 +25,7 @@ export function LanguageProvider({ children }) {
       return;
     }
 
-    window.localStorage.setItem("nex-language", language);
+    window.localStorage.setItem("sb-language", language);
     document.documentElement.lang = language === "ru" ? "ru" : "en";
   }, [language]);
 
