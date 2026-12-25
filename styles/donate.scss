@@ -494,6 +494,25 @@
         }
     }
 
+    /* ---------- About the app ---------- */
+
+    .aboutSection .aboutLegal {
+        max-width: 760px;
+        margin-top: 18px;
+        font-size: 0.98rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.78);
+
+        a {
+            color: var(--cs-orange);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+
+            &:hover {
+                color: #f2d488;
+            }
+        }
+    }
     /* ---------- Steps ---------- */
 
     .stepsGrid {

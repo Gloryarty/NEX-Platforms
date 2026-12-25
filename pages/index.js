@@ -258,6 +258,28 @@ export default function Donate() {
       navPayment: "Payment",
       navContacts: "Contacts",
       playNow: "Play Now",
+      aboutLabel: "About the app",
+      aboutTitle: "What is StrikeBlox",
+      aboutCards: [
+        {
+          icon: "ri-gamepad-line",
+          t: "The app",
+          d: "StrikeBlox is a free-to-play mobile tactical shooter with online matches, weapons, skins and progression. This site is its official store: you buy GOLD here and it is credited to your in-game account.",
+        },
+        {
+          icon: "ri-fingerprint-line",
+          t: "Sign-in to the game",
+          d: "Players sign in with a Google, Telegram or VK account. During sign-in we only receive the provider account ID, display name and avatar — the game never sees or stores your password.",
+        },
+        {
+          icon: "ri-shield-check-line",
+          t: "Rules and data",
+          d: "The game collects match statistics and device/IP data for anti-cheat, and processes payments through the AnyPay aggregator. The full list of collected data and the game rules are described in:",
+        },
+      ],
+      aboutPrivacyLink: "Privacy policy of the game",
+      aboutTermsLink: "Terms of use of the game",
+      aboutAnd: "and",
     },
     ru: {
       metaDescription:
@@ -399,6 +421,28 @@ export default function Donate() {
       navPayment: "Оплата",
       navContacts: "Контакты",
       playNow: "Играть",
+      aboutLabel: "О приложении",
+      aboutTitle: "Что такое StrikeBlox",
+      aboutCards: [
+        {
+          icon: "ri-gamepad-line",
+          t: "Игра",
+          d: "StrikeBlox — бесплатный мобильный тактический шутер: онлайн-матчи, оружие, скины и прогресс. Этот сайт — официальный магазин: вы покупаете GOLD, и он зачисляется на ваш игровой счёт.",
+        },
+        {
+          icon: "ri-fingerprint-line",
+          t: "Вход в игру",
+          d: "Игроки входят через аккаунт Google, Telegram или VK. При входе мы получаем только ID аккаунта, имя и аватар — игра никогда не видит и не хранит ваш пароль.",
+        },
+        {
+          icon: "ri-shield-check-line",
+          t: "Правила и данные",
+          d: "Игра собирает статистику матчей и данные устройства/IP для античита, платежи обрабатываются через агрегатор AnyPay. Полный список собираемых данных и правила игры — в:",
+        },
+      ],
+      aboutPrivacyLink: "Политика конфиденциальности игры",
+      aboutTermsLink: "Пользовательское соглашение игры",
+      aboutAnd: "и",
     },
   };
   const t = copy[language];
@@ -814,6 +858,24 @@ export default function Donate() {
             </div>
           </section>
 
+          <section className="stepsSection aboutSection" id="about">
+            <span className="sectionLabel">{t.aboutLabel}</span>
+            <h2>{t.aboutTitle}</h2>
+            <div className="productGrid">
+              {t.aboutCards.map((c) => (
+                <article key={c.t} className="productCard">
+                  <i className={c.icon}></i>
+                  <h3>{c.t}</h3>
+                  <p>{c.d}</p>
+                </article>
+              ))}
+            </div>
+            <p className="aboutLegal">
+              <a href="/strikeblox-privacy-policy/">{t.aboutPrivacyLink}</a>
+              {" "}{t.aboutAnd}{" "}
+              <a href="/strikeblox-user-agreement/">{t.aboutTermsLink}</a>.
+            </p>
+          </section>
           <section className="checkoutSection" id="checkout">
             <div className="checkoutCard">
               <div className="checkoutArt" aria-hidden="true">
