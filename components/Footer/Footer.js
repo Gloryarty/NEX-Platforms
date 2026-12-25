@@ -22,6 +22,7 @@ export default function Footer() {
       terms: "User Agreement",
       privacy: "Privacy Policy",
       gamePrivacy: "StrikeBlox Privacy Policy",
+      gameTerms: "StrikeBlox Terms of Use",
     },
     ru: {
       brand: "StrikeBlox",
@@ -34,6 +35,7 @@ export default function Footer() {
       terms: "Пользовательское соглашение",
       privacy: "Политика конфиденциальности",
       gamePrivacy: "Политика конфиденциальности StrikeBlox",
+      gameTerms: "Пользовательское согласиение StrikeBlox",
     },
   };
   const t = copy[language];
@@ -68,6 +70,7 @@ export default function Footer() {
         <a href="/user-agreement/">{t.terms}</a>
         <a href="/privacy-policy/">{t.privacy}</a>
         <a href="/strikeblox-privacy-policy/">{t.gamePrivacy}</a>
+        <a href="/strikeblox-user-agreement/">{t.gameTerms}</a>
       </div>
       <div className="footerEnd">
         {baseConfig.service_till} {t.brand} - {t.rights}
