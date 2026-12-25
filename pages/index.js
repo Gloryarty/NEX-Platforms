@@ -112,13 +112,7 @@ export default function Donate() {
   const [cMessage, setCMessage] = useState("");
   const [formError, setFormError] = useState("");
   const [formSent, setFormSent] = useState(false);
-  const [pageLoading, setPageLoading] = useState(true);
   const [previewTrack, setPreviewTrack] = useState(null);
-
-  useEffect(() => {
-    const t = setTimeout(() => setPageLoading(false), 1800);
-    return () => clearTimeout(t);
-  }, []);
 
   const copy = {
     en: {
@@ -280,6 +274,7 @@ export default function Donate() {
       aboutPrivacyLink: "Privacy policy of the game",
       aboutTermsLink: "Terms of use of the game",
       aboutAnd: "and",
+      heroPurpose: "StrikeBlox is a free-to-play mobile tactical shooter (online matches, weapons, skins and progression). This page is the official StrikeBlox website and store where players can buy in-game GOLD.",
     },
     ru: {
       metaDescription:
@@ -443,6 +438,7 @@ export default function Donate() {
       aboutPrivacyLink: "Политика конфиденциальности игры",
       aboutTermsLink: "Пользовательское соглашение игры",
       aboutAnd: "и",
+      heroPurpose: "StrikeBlox — бесплатный мобильный тактический шутер (онлайн-матчи, оружие, скины и прогресс). Это официальный сайт и магазин StrikeBlox, где игроки пополняют внутриигровое золото GOLD.",
     },
   };
   const t = copy[language];
@@ -657,12 +653,6 @@ export default function Donate() {
         <link rel="apple-touch-icon" href="/favicon.png" />
       </Head>
       <Nav />
-      <div className={`pageLoader${pageLoading ? "" : " is-hidden"}`} aria-hidden={!pageLoading}>
-        <div className="pageLoaderInner">
-          <Image src={Logo} alt="StrikeBlox" className="pageLoaderLogo" width={220} height={220} priority />
-          <div className="pageLoaderBar"><span /></div>
-        </div>
-      </div>
       {previewTrack && (
         <div className="previewPlayer" role="dialog" aria-label={previewTrack.title}>
           <div className="previewPlayerHead">
@@ -682,7 +672,8 @@ export default function Donate() {
 
             <div className="heroCopy">
               <span className="sectionLabel">{t.eyebrow}</span>
-              <h1>{t.title}</h1>
+              <h1>StrikeBlox</h1>
+              <p className="heroPurpose">{t.heroPurpose}</p>
               <p>{t.subtitle}</p>
               <div className="heroCta">
                 <button
