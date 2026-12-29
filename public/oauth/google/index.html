@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>StrikeBlox — Авторизация</title>
+  <style>
+    :root{--bg:#0b0f14;--card:#121923;--line:#243244;--text:#eef4fb;--muted:#9fb0c3;--accent:#ff8a1f;--accent2:#ffb35a;--ok:#38d47a;--bad:#ff6b6b;}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:
+      radial-gradient(900px 500px at 10% -10%, rgba(255,138,31,.22), transparent 60%),
+      radial-gradient(700px 400px at 100% 0%, rgba(255,179,90,.12), transparent 60%), var(--bg);
+      color:var(--text);font:16px/1.5 Inter,Segoe UI,Arial,sans-serif;}
+    .card{width:min(560px,100%);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01)),var(--card);
+      border:1px solid var(--line);border-radius:24px;padding:32px 28px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center}
+    .logo{font-weight:800;font-size:28px;letter-spacing:.5px;margin-bottom:18px}
+    .logo span{color:var(--accent)}
+    .icon{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-size:34px}
+    .icon.ok{background:rgba(56,212,122,.12);border:1px solid rgba(56,212,122,.35);color:var(--ok)}
+    .icon.bad{background:rgba(255,107,107,.10);border:1px solid rgba(255,107,107,.35);color:var(--bad)}
+    h1{margin:0 0 10px;font-size:28px;line-height:1.2}
+    p{margin:0 0 14px;color:var(--muted)}
+    .detail{margin:14px 0;padding:10px 12px;border-radius:12px;background:#0d141d;border:1px solid #2a2230;color:#ffb3b3;font-size:13px;word-break:break-word;display:none}
+    .btn{display:inline-block;margin-top:10px;padding:14px 22px;border-radius:14px;background:linear-gradient(180deg,var(--accent2),var(--accent));
+      color:#1a1208;text-decoration:none;font-weight:700;box-shadow:0 8px 24px rgba(255,138,31,.28);border:0;cursor:pointer}
+    .btn:hover{filter:brightness(1.05)}
+    .hint{margin-top:18px;font-size:13px;color:#86a0bb}
+    .link{color:#9fd0ff}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">STRIKE<span>BLOX</span></div>
+    <div id="icon" class="icon">...</div>
+    <h1 id="title">Авторизация</h1>
+    <p id="message">Проверяем результат входа...</p>
+    <div id="detail" class="detail"></div>
+    <a id="btn" class="btn" href="https://strikeblox.shop">На сайт StrikeBlox</a>
+    <p class="hint" id="hint"><a class="link" href="https://strikeblox.shop">strikeblox.shop</a></p>
+  </main>
+  <script>
+    (function(){
+      var q = new URLSearchParams(location.search);
+      var status = q.get('status');
+      var ticket = q.get('ticket') || '';
+      var deepLink = q.get('deeplink') || (ticket ? ('com.nexplatforms.strikeblox://oauth?google_ticket=' + encodeURIComponent(ticket)) : '');
+      var message = q.get('message') || '';
+      var icon = document.getElementById('icon');
+      var title = document.getElementById('title');
+      var msg = document.getElementById('message');
+      var detail = document.getElementById('detail');
+      var btn = document.getElementById('btn');
+      var hint = document.getElementById('hint');
+
+      if (status === 'ok') {
+        icon.className = 'icon ok'; icon.textContent = '✓';
+        title.textContent = 'Вход выполнен';
+        msg.textContent = 'Аккаунт Google успешно привязан. Вернись в игру, чтобы продолжить.';
+        btn.textContent = 'Вернуться в игру';
+        btn.href = deepLink || 'strikeblox://';
+        hint.innerHTML = 'Если игра уже открыта, авторизация завершится автоматически.<br><a class="link" href="https://strikeblox.shop">strikeblox.shop</a>';
+        if (deepLink) {
+          setTimeout(function(){ try { window.location.replace(deepLink); } catch(e){} }, 150);
+        }
+      } else {
+        icon.className = 'icon bad'; icon.textContent = '!';
+        title.textContent = 'Не удалось войти';
+        msg.textContent = 'Авторизация через Google не завершилась. Вернись в игру и попробуй ещё раз.';
+        if (message) { detail.style.display = 'block'; detail.textContent = message; }
+        btn.textContent = 'На сайт StrikeBlox';
+        btn.href = 'https://strikeblox.shop';
+        hint.innerHTML = 'Если ошибка повторяется — попробуй войти снова через несколько секунд.<br><a class="link" href="https://strikeblox.shop">strikeblox.shop</a>';
+      }
+    })();
+  </script>
+</body>
+</html>
