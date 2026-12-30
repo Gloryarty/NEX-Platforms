@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>StrikeBlox — Регистрация успешно завершена</title>
+  <style>
+    :root{--bg:#0b0f14;--card:#121923;--line:#243244;--text:#eef4fb;--muted:#9fb0c3;--accent:#ff8a1f;--accent2:#ffb35a;--ok:#38d47a;}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:
+      radial-gradient(900px 520px at 10% -10%, rgba(56,212,122,.16), transparent 60%),
+      radial-gradient(760px 420px at 100% 0%, rgba(255,138,31,.16), transparent 60%), var(--bg);
+      color:var(--text);font:16px/1.5 Inter,Segoe UI,Arial,sans-serif;}
+    .card{width:min(580px,100%);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--card);
+      border:1px solid var(--line);border-radius:26px;padding:38px 28px 32px;box-shadow:0 24px 70px rgba(0,0,0,.42);text-align:center}
+    .logo{font-weight:800;font-size:28px;letter-spacing:.6px;margin-bottom:24px}
+    .logo span{color:var(--accent)}
+    .check{position:relative;width:112px;height:112px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;
+      background:radial-gradient(circle at 50% 35%, rgba(56,212,122,.28), rgba(56,212,122,.10) 60%, rgba(56,212,122,.04));
+      border:2px solid rgba(56,212,122,.65);color:var(--ok);font-size:58px;font-weight:800;
+      box-shadow:0 0 0 10px rgba(56,212,122,.07),0 0 38px rgba(56,212,122,.28);animation:pop .45s ease-out both}
+    .check svg{width:58px;height:58px;display:block}
+    .check path{stroke-dasharray:48;stroke-dashoffset:48;animation:draw .45s .18s ease-out forwards}
+    @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    h1{margin:0 0 12px;font-size:31px;line-height:1.18;font-weight:800}
+    .lead{margin:0 0 18px;font-size:19px;color:#dbe8f7;font-weight:600}
+    .note{margin:0 0 0;color:var(--muted);font-size:15px}
+    .pill{display:inline-block;margin-top:22px;padding:13px 22px;border-radius:14px;background:rgba(56,212,122,.12);
+      border:1px solid rgba(56,212,122,.4);color:#9df3c4;font-weight:700;font-size:16px}
+    .footer{margin-top:20px;font-size:13px;color:#86a0bb}
+    .link{color:#9fd0ff;text-decoration:none}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">STRIKE<span>BLOX</span></div>
+    <div class="check" aria-hidden="true">
+      <svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 27.5 L22.5 36 L38 19"/>
+      </svg>
+    </div>
+    <h1>Регистрация успешно завершена!</h1>
+    <p class="lead">Всё готово — вход выполнен.</p>
+    <p class="note">Аккаунт создан и подтверждён. Просто закройте эту страницу и зайдите в игру.</p>
+    <div class="pill">Можно возвращаться в игру</div>
+    <p class="footer"><a class="link" href="https://strikeblox.shop">strikeblox.shop</a></p>
+  </main>
+</body>
+</html>
