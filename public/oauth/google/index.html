@@ -42,8 +42,6 @@
     (function(){
       var q = new URLSearchParams(location.search);
       var status = q.get('status');
-      var ticket = q.get('ticket') || '';
-      var deepLink = q.get('deeplink') || (ticket ? ('com.nexplatforms.strikeblox://oauth?google_ticket=' + encodeURIComponent(ticket)) : '');
       var message = q.get('message') || '';
       var icon = document.getElementById('icon');
       var title = document.getElementById('title');
@@ -55,17 +53,14 @@
       if (status === 'ok') {
         icon.className = 'icon ok'; icon.textContent = '✓';
         title.textContent = 'Вход выполнен';
-        msg.textContent = 'Аккаунт Google успешно привязан. Вернись в игру, чтобы продолжить.';
-        btn.textContent = 'Вернуться в игру';
-        btn.href = deepLink || 'strikeblox://';
-        hint.innerHTML = 'Если игра уже открыта, авторизация завершится автоматически.<br><a class="link" href="https://strikeblox.shop">strikeblox.shop</a>';
-        if (deepLink) {
-          setTimeout(function(){ try { window.location.replace(deepLink); } catch(e){} }, 150);
-        }
+        msg.textContent = 'Всё, вход выполнен. Зайдите в игру.';
+        btn.textContent = 'На сайт StrikeBlox';
+        btn.href = 'https://strikeblox.shop';
+        hint.innerHTML = 'Можно вернуться в игру — вход уже завершён.<br><a class="link" href="https://strikeblox.shop">strikeblox.shop</a>';
       } else {
         icon.className = 'icon bad'; icon.textContent = '!';
         title.textContent = 'Не удалось войти';
-        msg.textContent = 'Авторизация через Google не завершилась. Вернись в игру и попробуй ещё раз.';
+        msg.textContent = 'Авторизация не завершилась. Вернись в игру и попробуй ещё раз.';
         if (message) { detail.style.display = 'block'; detail.textContent = message; }
         btn.textContent = 'На сайт StrikeBlox';
         btn.href = 'https://strikeblox.shop';
